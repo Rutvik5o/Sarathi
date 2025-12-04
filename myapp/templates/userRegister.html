@@ -1,0 +1,215 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title> Charity | User Registration</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="shortcut icon" type="image/x-icon" href="static/img/favicon.ico">
+
+    <!-- CSS here -->
+    <link rel="stylesheet" href="static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="static/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="static/css/slicknav.css">
+    <link rel="stylesheet" href="static/css/flaticon.css">
+    <link rel="stylesheet" href="static/css/progressbar_barfiller.css">
+    <link rel="stylesheet" href="static/css/gijgo.css">
+    <link rel="stylesheet" href="static/css/animate.min.css">
+    <link rel="stylesheet" href="static/css/animated-headline.css">
+    <link rel="stylesheet" href="static/css/magnific-popup.css">
+    <link rel="stylesheet" href="static/css/fontawesome-all.min.css">
+    <link rel="stylesheet" href="static/css/themify-icons.css">
+    <link rel="stylesheet" href="static/css/slick.css">
+    <link rel="stylesheet" href="static/css/nice-select.css">
+    <link rel="stylesheet" href="static/css/style.css">
+
+    <!-- Custom Styles -->
+    <style>
+        .header-sticky { z-index: 9999 !important; background: #fff; }
+        body, p, span, a, li, label { font-weight: 500 !important; color: #000 !important; }
+        .form-control { font-weight: 600 !important; color: #000 !important; border: 2px solid #ddd; }
+        ::placeholder { font-weight: 500 !important; color: #666 !important; opacity: 1; }
+        h1, h2, h3, h4, h5, h6 { font-weight: 800 !important; color: #000 !important; }
+
+        .goog-logo-link, .goog-te-gadget, .goog-te-banner-frame { display: none !important; }
+        body { top: 0px !important; }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader-active">
+        <div class="preloader d-flex align-items-center justify-content-center">
+            <div class="preloader-inner position-relative">
+                <div class="preloader-circle"></div>
+                <div class="preloader-img pere-text">
+                    <img src="static/img/logo/loder.png" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GLOBAL HEADER -->
+    <header id="global-header"></header>
+
+    <main>
+        <!-- Hero Start -->
+        <div class="slider-area2">
+            <div class="slider-height2 d-flex align-items-center">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="hero-cap hero-cap2 pt-20 text-center">
+                                <h2>Create Account</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Hero End -->
+
+        <!-- Registration Form Area -->
+        <div class="section-padding30">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <h2 class="contact-title">Sign Up</h2>
+
+                        <!-- MESSAGE BLOCK -->
+                        {% if messages %}
+                            {% for message in messages %}
+                            <div class="alert {% if message.tags == 'success' %}alert-success{% else %}alert-danger{% endif %} alert-dismissible fade show" role="alert" style="padding: 15px; margin-bottom: 20px; border-radius: 5px;">
+                                <strong>{{ message.tags|title }}!</strong> {{ message }}
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+
+                    <div class="col-lg-8">
+                       <form class="form-contact contact_form" action="{% url 'user_register' %}" method="post" id="userForm" novalidate="novalidate">
+    {% csrf_token %}
+                            {% csrf_token %}
+
+                            <div class="row">
+                                <!-- Full Name -->
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <input class="form-control" name="full_name" id="full_name" type="text" placeholder="Full Name" required>
+                                    </div>
+                                </div>
+
+                                <!-- Contact -->
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <input class="form-control" name="email" id="email" type="email" placeholder="Email Address" required>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <input class="form-control" name="phone_number" id="phone_number" type="text" placeholder="Phone Number" required>
+                                    </div>
+                                </div>
+
+                                <!-- Address (Important for Ecommerce) -->
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <input class="form-control" name="address" id="address" type="text" placeholder="Delivery Address (House No, Street Area)" required>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <input class="form-control" name="city" id="city" type="text" placeholder="City" required>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <input class="form-control" name="pincode" id="pincode" type="number" placeholder="Pincode" required>
+                                    </div>
+                                </div>
+
+                                <!-- Password -->
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <input class="form-control" name="password" id="password" type="password" placeholder="Password" required>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <input class="form-control" name="confirm_password" id="confirm_password" type="password" placeholder="Confirm Password" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group mt-3">
+                                <button type="submit" class="button button-contactForm boxed-btn">Sign Up</button>
+                            </div>
+                            <p>Already have an account? <a href="#" style="color: #09cc7f;">Login here</a></p>
+                        </form>
+                    </div>
+
+                    <!-- Sidebar Info -->
+                    <div class="col-lg-3 offset-lg-1">
+                        <div class="media contact-info">
+                            <span class="contact-info__icon"><i class="ti-home"></i></span>
+                            <div class="media-body">
+                                <h3>Safe & Secure</h3>
+                                <p>Your personal details are safe with us.</p>
+                            </div>
+                        </div>
+                        <div class="media contact-info">
+                            <span class="contact-info__icon"><i class="ti-package"></i></span>
+                            <div class="media-body">
+                                <h3>Fast Delivery</h3>
+                                <p>Register to track your orders easily.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- GLOBAL FOOTER -->
+    <footer id="global-footer"></footer>
+
+    <!-- Scroll Up -->
+    <div id="back-top" >
+        <a title="Go to Top" href="#"> <i class="fas fa-level-up-alt"></i></a>
+    </div>
+
+    <!-- JS here -->
+    <script src="./static/js/vendor/modernizr-3.5.0.min.js"></script>
+    <script src="./static/js/vendor/jquery-1.12.4.min.js"></script>
+    <script src="./static/js/popper.min.js"></script>
+    <script src="./static/js/bootstrap.min.js"></script>
+    <script src="./static/js/jquery.slicknav.min.js"></script>
+    <script src="./static/js/owl.carousel.min.js"></script>
+    <script src="./static/js/slick.min.js"></script>
+    <script src="./static/js/wow.min.js"></script>
+    <script src="./static/js/animated.headline.js"></script>
+    <script src="./static/js/jquery.magnific-popup.js"></script>
+    <script src="./static/js/gijgo.min.js"></script>
+    <script src="./static/js/jquery.nice-select.min.js"></script>
+    <script src="./static/js/jquery.sticky.js"></script>
+    <script src="./static/js/jquery.barfiller.js"></script>
+    <script src="./static/js/jquery.counterup.min.js"></script>
+    <script src="./static/js/waypoints.min.js"></script>
+    <script src="./static/js/jquery.countdown.min.js"></script>
+    <script src="./static/js/hover-direction-snake.min.js"></script>
+    <script src="./static/js/contact.js"></script>
+    <script src="./static/js/jquery.form.js"></script>
+    <script src="./static/js/jquery.validate.min.js"></script>
+    <script src="./static/js/mail-script.js"></script>
+    <script src="./static/js/jquery.ajaxchimp.min.js"></script>
+    <script src="./static/js/plugins.js"></script>
+    <script src="./static/js/main.js"></script>
+
+    <!-- GLOBAL LOADER -->
+    <script src="./static/js/global-loader.js"></script>
+</body>
+</html>

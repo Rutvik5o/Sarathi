@@ -1,0 +1,319 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title> Charity | List Product</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" type="image/x-icon" href="static/img/favicon.ico">
+
+    <link rel="stylesheet" href="static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="static/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="static/css/slicknav.css">
+    <link rel="stylesheet" href="static/css/flaticon.css">
+    <link rel="stylesheet" href="static/css/progressbar_barfiller.css">
+    <link rel="stylesheet" href="static/css/gijgo.css">
+    <link rel="stylesheet" href="static/css/animate.min.css">
+    <link rel="stylesheet" href="static/css/animated-headline.css">
+    <link rel="stylesheet" href="static/css/magnific-popup.css">
+    <link rel="stylesheet" href="static/css/fontawesome-all.min.css">
+    <link rel="stylesheet" href="static/css/themify-icons.css">
+    <link rel="stylesheet" href="static/css/slick.css">
+    <link rel="stylesheet" href="static/css/nice-select.css">
+    <link rel="stylesheet" href="static/css/style.css">
+
+    <style>
+        /* Fix Header Z-Index */
+        .header-sticky { z-index: 9999 !important; background: #fff; }
+
+        /* Hide Google Translate Top Bar */
+        .goog-logo-link, .goog-te-gadget, .goog-te-banner-frame { display: none !important; }
+        body { top: 0px !important; }
+
+        /* Google Translate Dropdown Style */
+        #google_translate_element select {
+            background: transparent;
+            color: #6d767e;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 5px;
+            outline: none;
+            cursor: pointer;
+            font-family: "Muli", sans-serif;
+        }
+
+        /* Voice Button Style */
+        .voice-btn {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #09cc7f;
+            cursor: pointer;
+            font-size: 24px;
+            z-index: 9;
+        }
+        .voice-btn.listening { color: red; animation: pulse 1s infinite; }
+        @keyframes pulse { 0% { transform: translateY(-50%) scale(1); } 50% { transform: translateY(-50%) scale(1.3); } 100% { transform: translateY(-50%) scale(1); } }
+
+        .input-group-voice { position: relative; }
+        .input-group-voice textarea { padding-right: 50px; }
+    </style>
+</head>
+<body>
+    <div id="preloader-active">
+        <div class="preloader d-flex align-items-center justify-content-center">
+            <div class="preloader-inner position-relative">
+                <div class="preloader-circle"></div>
+                <div class="preloader-img pere-text">
+                    <img src="static/img/logo/loder.png" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header id="global-header"></header>
+
+    <main>
+        <div class="slider-area2">
+            <div class="slider-height2 d-flex align-items-center">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="hero-cap hero-cap2 pt-20 text-center">
+                                <h2>List Your Product</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-padding30">
+            <div class="container">
+
+                {% if success %}
+                <div class="row mb-5">
+                    <div class="col-12 text-center">
+                        <div class="alert alert-success">
+                            <h3><i class="fas fa-check-circle"></i> Product Listed Successfully!</h3>
+                            <p>Our AI has cleaned and enhanced your images.</p>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <h4 class="text-center mb-3">AI Enhanced Product Photos</h4>
+                        <div class="row justify-content-center">
+                            {% for img_url in processed_images %}
+                            <div class="col-md-4 mb-3">
+                                <div class="card">
+                                    <img src="{{ img_url }}" class="card-img-top" alt="Processed Product" style="border: 1px solid #eee;">
+                                    <div class="card-body text-center">
+                                        <span class="badge badge-success">AI Enhanced</span>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <div class="text-center mt-3">
+                            <a href="{% url 'shg_dashboard' %}" class="btn">Back to Dashboard</a>
+                            <a href="{% url 'add_product' %}" class="btn" style="background: #333;">List Another</a>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+
+                <div class="row">
+                    <div class="col-12">
+                        <h2 class="contact-title">Upload New Item</h2>
+                        <div class="alert alert-info">
+                            <i class="fas fa-magic"></i> <strong>AI Magic:</strong> Upload raw photos. We will remove background, fix lighting, and clean them automatically.
+                        </div>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <form class="form-contact contact_form" action="#" method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="form-group input-group-voice">
+                                        <input class="form-control" name="product_name" id="product_name" type="text" placeholder="Product Name (e.g. Bamboo Basket)">
+                                        <button type="button" class="voice-btn" onclick="startVoice('product_name')"><i class="fas fa-microphone"></i></button>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <div class="form-group input-group-voice">
+                                        <input class="form-control" name="price" id="price" type="number" placeholder="Price (₹)">
+                                        <button type="button" class="voice-btn" onclick="startVoice('price')"><i class="fas fa-microphone"></i></button>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <div class="default-select" id="default-select">
+                                            <select style="display: none;">
+                                                <option value="crafts">Handicrafts</option>
+                                                <option value="food">Organic Food</option>
+                                                <option value="textile">Textiles</option>
+                                            </select>
+                                            <div class="nice-select" tabindex="0">
+                                                <span class="current">Handicrafts</span>
+                                                <ul class="list">
+                                                    <li data-value="crafts" class="option selected">Handicrafts</li>
+                                                    <li data-value="food" class="option">Organic Food</li>
+                                                    <li data-value="textile" class="option">Textiles</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12">
+                                    <div class="form-group">
+                                        <label style="font-weight: 700;">Upload Product Photos (Multiple)</label>
+                                        <input class="form-control" name="product_images" type="file" accept="image/*" multiple required style="padding: 10px; height: auto;">
+                                        <small class="text-muted">You can select multiple photos at once.</small>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-group input-group-voice">
+                                        <label>Product Story (Speak in your language)</label>
+                                        <textarea class="form-control w-100" name="description" id="description" cols="30" rows="9" placeholder="Tell us about this product..."></textarea>
+                                        <button type="button" class="voice-btn" style="top: 45px;" onclick="startVoice('description')"><i class="fas fa-microphone"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group mt-3">
+                                <button type="submit" class="button button-contactForm boxed-btn">List Product</button>
+                                <a href="{% url 'shg_dashboard' %}" class="btn" style="background: #333; margin-left: 10px;">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+
+    <footer id="global-footer"></footer>
+
+    <div id="back-top"><a title="Go to Top" href="#"> <i class="fas fa-level-up-alt"></i></a></div>
+
+    <script src="./static/js/vendor/modernizr-3.5.0.min.js"></script>
+    <script src="./static/js/vendor/jquery-1.12.4.min.js"></script>
+    <script src="./static/js/popper.min.js"></script>
+    <script src="./static/js/bootstrap.min.js"></script>
+    <script src="./static/js/jquery.slicknav.min.js"></script>
+    <script src="./static/js/owl.carousel.min.js"></script>
+    <script src="./static/js/slick.min.js"></script>
+    <script src="./static/js/wow.min.js"></script>
+    <script src="./static/js/animated.headline.js"></script>
+    <script src="./static/js/jquery.magnific-popup.js"></script>
+    <script src="./static/js/gijgo.min.js"></script>
+    <script src="./static/js/jquery.nice-select.min.js"></script>
+    <script src="./static/js/jquery.sticky.js"></script>
+    <script src="./static/js/jquery.barfiller.js"></script>
+    <script src="./static/js/jquery.counterup.min.js"></script>
+    <script src="./static/js/waypoints.min.js"></script>
+    <script src="./static/js/jquery.countdown.min.js"></script>
+    <script src="./static/js/hover-direction-snake.min.js"></script>
+    <script src="./static/js/contact.js"></script>
+    <script src="./static/js/jquery.form.js"></script>
+    <script src="./static/js/jquery.validate.min.js"></script>
+    <script src="./static/js/mail-script.js"></script>
+    <script src="./static/js/jquery.ajaxchimp.min.js"></script>
+    <script src="./static/js/plugins.js"></script>
+    <script src="./static/js/main.js"></script>
+
+    <script src="./static/js/global-loader.js"></script>
+
+    <script>
+    let mediaRecorder;
+    let audioChunks = [];
+
+    async function startVoice(fieldId) {
+        const btn = document.querySelector(`button[onclick="startVoice('${fieldId}')"]`);
+        const inputField = document.getElementById(fieldId);
+
+        // 1. TOGGLE: If already recording, stop it
+        if (btn.classList.contains('listening')) {
+            if (mediaRecorder && mediaRecorder.state !== "inactive") {
+                mediaRecorder.stop();
+            }
+            return;
+        }
+
+        // 2. CHECK SUPPORT
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            alert("Audio recording not supported on this browser. Use Chrome/Edge/Firefox.");
+            return;
+        }
+
+        try {
+            // 3. START RECORDING
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            mediaRecorder = new MediaRecorder(stream);
+            audioChunks = [];
+
+            // UI Feedback (Green to Red)
+            btn.classList.add('listening');
+            inputField.placeholder = "Listening... Click mic to stop.";
+
+            // Collect Data
+            mediaRecorder.ondataavailable = event => {
+                audioChunks.push(event.data);
+            };
+
+            // 4. STOP & SEND TO DJANGO
+            mediaRecorder.onstop = async () => {
+                // UI Feedback (Processing)
+                btn.classList.remove('listening');
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>'; // Spinner Icon
+                inputField.placeholder = "Processing AI translation...";
+
+                const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                const formData = new FormData();
+                formData.append('audio_data', audioBlob, 'recording.webm');
+
+                try {
+                    // Send to your Django View
+                    const response = await fetch('/api/process-voice/', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const data = await response.json();
+
+                    if (data.translated) {
+                        // Success: Fill box with English text from Gemini
+                        inputField.value = data.translated;
+                        inputField.placeholder = "Voice filled";
+                    } else {
+                        console.error("AI Error:", data.error);
+                        alert("Could not understand audio. Try again.");
+                        inputField.placeholder = "Try again";
+                    }
+                } catch (error) {
+                    console.error("Network Error:", error);
+                    alert("Server error. Check console.");
+                } finally {
+                    // Reset Button
+                    btn.innerHTML = '<i class="fas fa-microphone"></i>';
+                }
+            };
+
+            mediaRecorder.start();
+
+        } catch (err) {
+            console.error("Mic Access Error:", err);
+            alert("Microphone access denied. Please allow permission.");
+        }
+    }
+</script>
+</body>
+</html>

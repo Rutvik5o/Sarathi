@@ -1,0 +1,336 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title> Charity | Register SHG</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="shortcut icon" type="image/x-icon" href="static/img/favicon.ico">
+
+    <link rel="stylesheet" href="static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="static/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="static/css/slicknav.css">
+    <link rel="stylesheet" href="static/css/flaticon.css">
+    <link rel="stylesheet" href="static/css/progressbar_barfiller.css">
+    <link rel="stylesheet" href="static/css/gijgo.css">
+    <link rel="stylesheet" href="static/css/animate.min.css">
+    <link rel="stylesheet" href="static/css/animated-headline.css">
+    <link rel="stylesheet" href="static/css/magnific-popup.css">
+    <link rel="stylesheet" href="static/css/fontawesome-all.min.css">
+    <link rel="stylesheet" href="static/css/themify-icons.css">
+    <link rel="stylesheet" href="static/css/slick.css">
+    <link rel="stylesheet" href="static/css/nice-select.css">
+    <link rel="stylesheet" href="static/css/style.css">
+
+    <style>
+        /* 1. FIX HEADER OVERLAP */
+        .header-sticky {
+            z-index: 9999 !important;
+            background: #fff;
+        }
+
+        /* 2. THICKER FONTS FOR VISIBILITY */
+        body, p, span, a, li, label {
+            font-weight: 500 !important;
+            color: #000 !important;
+        }
+        .form-control {
+            font-weight: 600 !important;
+            color: #000 !important;
+            border: 2px solid #ddd;
+        }
+        ::placeholder {
+            font-weight: 500 !important;
+            color: #444 !important;
+            opacity: 1;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 800 !important;
+            color: #000 !important;
+        }
+
+        /* 3. VOICE BUTTON STYLES */
+        .input-group-voice {
+            position: relative;
+        }
+        .voice-btn {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #09cc7f;
+            cursor: pointer;
+            font-size: 24px;
+            z-index: 9;
+            transition: 0.3s;
+        }
+        .voice-btn:hover {
+            color: #000;
+            transform: translateY(-50%) scale(1.1);
+        }
+        .voice-btn.listening {
+            color: red;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: translateY(-50%) scale(1); }
+            50% { transform: translateY(-50%) scale(1.3); }
+            100% { transform: translateY(-50%) scale(1); }
+        }
+
+        /* Hide Google Translate Top Bar */
+        .goog-logo-link, .goog-te-gadget, .goog-te-banner-frame {
+            display: none !important;
+        }
+        body { top: 0px !important; }
+
+        /* Info Box Style */
+        .voice-instruction {
+            background-color: #e8f8f5;
+            border-left: 5px solid #09cc7f;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div id="preloader-active">
+        <div class="preloader d-flex align-items-center justify-content-center">
+            <div class="preloader-inner position-relative">
+                <div class="preloader-circle"></div>
+                <div class="preloader-img pere-text">
+                    <img src="static/img/logo/loder.png" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header id="global-header"></header>
+
+        <main>
+        <div class="slider-area2">
+            <div class="slider-height2 d-flex align-items-center">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="hero-cap hero-cap2 pt-20 text-center">
+                                <h2>SHG Registration</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="section-padding30">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <h2 class="contact-title">Register Your Group (SHG)</h2>
+
+                        {% if messages %}
+                            {% for message in messages %}
+                            <div class="alert alert-success alert-dismissible fade show" role="alert" style="background-color: #d4edda; color: #155724; border-color: #c3e6cb; padding: 15px; margin-bottom: 20px; border-radius: 5px;">
+                                <strong>Success!</strong> {{ message }}
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            {% endfor %}
+                        {% endif %}
+                        <div class="voice-instruction">
+                            <h4 style="margin-bottom: 10px;">🎤 Voice Autofill Available</h4>
+                            <p style="margin-bottom: 0;">Select your language from the top menu. Then tap the <strong>Microphone Icon</strong> and speak. The form will write exactly what you say.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-8">
+                     <form class="form-contact contact_form" action="{% url 'register_shg' %}" method="post" id="shgForm" novalidate="novalidate">
+                            {% csrf_token %}
+
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group input-group-voice">
+                                        <input class="form-control valid" name="shg_name" id="shg_name" type="text" placeholder="SHG Name" required>
+                                        <button type="button" class="voice-btn" onclick="startVoice('shg_name')" title="Speak in your language"><i class="fas fa-microphone"></i></button>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group input-group-voice">
+                                        <input class="form-control valid" name="person_name" id="person_name" type="text" placeholder="Your Name" required>
+                                        <button type="button" class="voice-btn" onclick="startVoice('person_name')" title="Speak in your language"><i class="fas fa-microphone"></i></button>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <div class="form-group input-group-voice">
+                                        <input class="form-control" name="phone_number" id="phone_number" type="text" placeholder="Phone Number" required>
+                                        <button type="button" class="voice-btn" onclick="startVoice('phone_number')" title="Speak Phone Number"><i class="fas fa-microphone"></i></button>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group input-group-voice">
+                                        <input class="form-control" name="email" id="email" type="text" placeholder="Email Address (Optional)">
+                                        <button type="button" class="voice-btn" onclick="startVoice('email')" title="Speak Email"><i class="fas fa-microphone"></i></button>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12">
+                                    <div class="form-group">
+                                        <label style="font-size: 16px; margin-bottom: 8px;">Date of Formation</label>
+                                        <input class="form-control" name="formation_date" id="formation_date" type="date" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <div class="form-group input-group-voice">
+                                        <input class="form-control" name="male_members" id="male_members" type="text" placeholder="Male Members (Say 'Char', etc.)" required>
+                                        <button type="button" class="voice-btn" onclick="startVoice('male_members')" title="Speak Number"><i class="fas fa-microphone"></i></button>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group input-group-voice">
+                                        <input class="form-control" name="female_members" id="female_members" type="text" placeholder="Female Members (Say 'Char', etc.)" required>
+                                        <button type="button" class="voice-btn" onclick="startVoice('female_members')" title="Speak Number"><i class="fas fa-microphone"></i></button>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-group input-group-voice">
+                                        <textarea class="form-control w-100" name="description" id="description" cols="30" rows="9" placeholder="Describe your business activities..." required></textarea>
+                                        <button type="button" class="voice-btn" style="top: 30px; transform: none;" onclick="startVoice('description')" title="Speak in your language"><i class="fas fa-microphone"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group mt-3">
+                                <button type="submit" class="button button-contactForm boxed-btn">Register Group</button>
+                            </div>
+                        <p>Already have an account? <a href="{% url 'shg_login' %}" style="color: #09cc7f;">Login here</a></p>
+                        </form>
+                    </div>
+
+                    <div class="col-lg-3 offset-lg-1">
+                        <div class="media contact-info">
+                            <span class="contact-info__icon"><i class="ti-home"></i></span>
+                            <div class="media-body">
+                                <h3>Language Support</h3>
+                                <p>We support Hindi, Gujarati, Bengali, Marathi, Tamil, Telugu, and more.</p>
+                            </div>
+                        </div>
+                        <div class="media contact-info">
+                            <span class="contact-info__icon"><i class="ti-tablet"></i></span>
+                            <div class="media-body">
+                                <h3>+91 98765 43210</h3>
+                                <p>Call for manual registration</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+    <footer id="global-footer"></footer>
+
+    <div id="back-top" >
+        <a title="Go to Top" href="#"> <i class="fas fa-level-up-alt"></i></a>
+    </div>
+
+    <script src="./static/js/vendor/modernizr-3.5.0.min.js"></script>
+    <script src="./static/js/vendor/jquery-1.12.4.min.js"></script>
+    <script src="./static/js/popper.min.js"></script>
+    <script src="./static/js/bootstrap.min.js"></script>
+    <script src="./static/js/jquery.slicknav.min.js"></script>
+    <script src="./static/js/owl.carousel.min.js"></script>
+    <script src="./static/js/slick.min.js"></script>
+    <script src="./static/js/wow.min.js"></script>
+    <script src="./static/js/animated.headline.js"></script>
+    <script src="./static/js/jquery.magnific-popup.js"></script>
+    <script src="./static/js/gijgo.min.js"></script>
+    <script src="./static/js/jquery.nice-select.min.js"></script>
+    <script src="./static/js/jquery.sticky.js"></script>
+    <script src="./static/js/jquery.barfiller.js"></script>
+    <script src="./static/js/jquery.counterup.min.js"></script>
+    <script src="./static/js/waypoints.min.js"></script>
+    <script src="./static/js/jquery.countdown.min.js"></script>
+    <script src="./static/js/hover-direction-snake.min.js"></script>
+    <script src="./static/js/contact.js"></script>
+    <script src="./static/js/jquery.form.js"></script>
+    <script src="./static/js/jquery.validate.min.js"></script>
+    <script src="./static/js/mail-script.js"></script>
+    <script src="./static/js/jquery.ajaxchimp.min.js"></script>
+    <script src="./static/js/plugins.js"></script>
+    <script src="./static/js/main.js"></script>
+
+    <script src="./static/js/global-loader.js"></script>
+
+    <script>
+        // 1. Language Detection from Google Translate Cookie
+        function getVoiceLanguage() {
+            let selectedLang = 'en-IN';
+            const cookie = document.cookie.match('(^|;)\\s*googtrans\\s*=\\s*([^;]+)');
+            if (cookie && cookie[2]) {
+                const langCode = cookie[2].split('/').pop();
+                const langMap = {
+                    'hi': 'hi-IN', 'gu': 'gu-IN', 'bn': 'bn-IN', 'mr': 'mr-IN',
+                    'ta': 'ta-IN', 'te': 'te-IN', 'kn': 'kn-IN', 'ml': 'ml-IN', 'en': 'en-IN'
+                };
+                if (langMap[langCode]) selectedLang = langMap[langCode];
+            }
+            return selectedLang;
+        }
+
+        // 2. Main Voice Function
+        function startVoice(fieldId) {
+            if (!('webkitSpeechRecognition' in window)) {
+                alert("Voice input not supported. Please use Chrome.");
+                return;
+            }
+
+            var recognition = new webkitSpeechRecognition();
+            recognition.lang = getVoiceLanguage();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+
+            var btn = document.querySelector(`button[onclick="startVoice('${fieldId}')"]`);
+            btn.classList.add('listening');
+
+            var inputField = document.getElementById(fieldId);
+            var originalPlaceholder = inputField.placeholder;
+            inputField.placeholder = "Listening (" + recognition.lang + ")...";
+
+            recognition.onstart = function() {
+                console.log("Listening started...");
+            };
+
+            recognition.onresult = function(event) {
+                var transcript = event.results[0][0].transcript;
+
+                // Directly write whatever the user said
+                inputField.value = transcript;
+
+                btn.classList.remove('listening');
+                inputField.placeholder = originalPlaceholder;
+            };
+
+            recognition.onerror = function(event) {
+                console.error("Voice Error: ", event.error);
+                btn.classList.remove('listening');
+                inputField.placeholder = originalPlaceholder;
+            };
+
+            recognition.onend = function() {
+                btn.classList.remove('listening');
+                inputField.placeholder = originalPlaceholder;
+            };
+
+            recognition.start();
+        }
+    </script>
+</body>
+</html>
