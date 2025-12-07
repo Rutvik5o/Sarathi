@@ -126,7 +126,10 @@ This project is not just a concept; it addresses specific problems identified in
 
 ## 👥 Contributors
 * **Rutvik Prajapati** - Full Stack Development & AI Integration
-* *[]*
+* *Darshan Nyati*
+* *Aakashchand Rajput*
+* *Saraothi Adhikary*
+* *Megha Khandelwal*
 
 ---
 
