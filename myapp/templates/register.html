@@ -32,6 +32,7 @@
         }
 
         /* 2. THICKER FONTS FOR VISIBILITY */
+        /* Note: We exclude footer here by relying on the footer overrides below */
         body, p, span, a, li, label {
             font-weight: 500 !important;
             color: #000 !important;
@@ -58,15 +59,17 @@
         .voice-btn {
             position: absolute;
             right: 15px;
-            top: 50%;
+            top: 50%; /* Center vertically */
             transform: translateY(-50%);
             background: none;
             border: none;
             color: #09cc7f;
             cursor: pointer;
-            font-size: 24px;
+            font-size: 20px;
             z-index: 9;
             transition: 0.3s;
+            padding: 0;
+            line-height: 1;
         }
         .voice-btn:hover {
             color: #000;
@@ -80,6 +83,25 @@
             0% { transform: translateY(-50%) scale(1); }
             50% { transform: translateY(-50%) scale(1.3); }
             100% { transform: translateY(-50%) scale(1); }
+        }
+
+        /* Fix for textarea mic position */
+        textarea + .voice-btn {
+            top: 20px !important;
+            transform: none !important;
+        }
+
+        /* 4. FOOTER COLOR FIXES (Force White Text) */
+        footer {
+            background-color: #002d5b !important; /* Theme Dark Blue */
+            color: #ffffff !important;
+        }
+        /* Force all footer text elements to be white, overriding the global black rule */
+        footer p, footer a, footer span, footer h3, footer h4, footer li, footer i {
+            color: #ffffff !important;
+        }
+        footer a:hover {
+            color: #09cc7f !important; /* Green on hover */
         }
 
         /* Hide Google Translate Top Bar */
@@ -104,15 +126,15 @@
             <div class="preloader-inner position-relative">
                 <div class="preloader-circle"></div>
                 <div class="preloader-img pere-text">
-                    <img src="static/img/logo/loder.png" alt="">
+                    <img src="static/img/logo.jpg" alt="">
                 </div>
             </div>
         </div>
     </div>
 
-    <header id="global-header"></header>
+    {% include 'header.html' %}
 
-        <main>
+    <main>
         <div class="slider-area2">
             <div class="slider-height2 d-flex align-items-center">
                 <div class="container">
@@ -126,6 +148,7 @@
                 </div>
             </div>
         </div>
+
         <div class="section-padding30">
             <div class="container">
                 <div class="row">
@@ -142,6 +165,7 @@
                             </div>
                             {% endfor %}
                         {% endif %}
+
                         <div class="voice-instruction">
                             <h4 style="margin-bottom: 10px;">🎤 Voice Autofill Available</h4>
                             <p style="margin-bottom: 0;">Select your language from the top menu. Then tap the <strong>Microphone Icon</strong> and speak. The form will write exactly what you say.</p>
@@ -149,29 +173,31 @@
                     </div>
 
                     <div class="col-lg-8">
-                     <form class="form-contact contact_form" action="{% url 'register_shg' %}" method="post" id="shgForm" novalidate="novalidate">
+                        <form class="form-contact contact_form" action="{% url 'register_shg' %}" method="post" id="shgForm" novalidate="novalidate">
                             {% csrf_token %}
 
                             <div class="row">
                                 <div class="col-sm-6">
                                     <div class="form-group input-group-voice">
                                         <input class="form-control valid" name="shg_name" id="shg_name" type="text" placeholder="SHG Name" required>
-                                        <button type="button" class="voice-btn" onclick="startVoice('shg_name')" title="Speak in your language"><i class="fas fa-microphone"></i></button>
+                                        <button type="button" class="voice-btn" onclick="startVoice('shg_name')" title="Speak Name"><i class="fas fa-microphone"></i></button>
                                     </div>
                                 </div>
+
                                 <div class="col-sm-6">
                                     <div class="form-group input-group-voice">
                                         <input class="form-control valid" name="person_name" id="person_name" type="text" placeholder="Your Name" required>
-                                        <button type="button" class="voice-btn" onclick="startVoice('person_name')" title="Speak in your language"><i class="fas fa-microphone"></i></button>
+                                        <button type="button" class="voice-btn" onclick="startVoice('person_name')" title="Speak Name"><i class="fas fa-microphone"></i></button>
                                     </div>
                                 </div>
 
                                 <div class="col-sm-6">
                                     <div class="form-group input-group-voice">
                                         <input class="form-control" name="phone_number" id="phone_number" type="text" placeholder="Phone Number" required>
-                                        <button type="button" class="voice-btn" onclick="startVoice('phone_number')" title="Speak Phone Number"><i class="fas fa-microphone"></i></button>
+                                        <button type="button" class="voice-btn" onclick="startVoice('phone_number')" title="Speak Phone"><i class="fas fa-microphone"></i></button>
                                     </div>
                                 </div>
+
                                 <div class="col-sm-6">
                                     <div class="form-group input-group-voice">
                                         <input class="form-control" name="email" id="email" type="text" placeholder="Email Address (Optional)">
@@ -187,29 +213,43 @@
                                 </div>
 
                                 <div class="col-sm-6">
-                                    <div class="form-group input-group-voice">
-                                        <input class="form-control" name="male_members" id="male_members" type="text" placeholder="Male Members (Say 'Char', etc.)" required>
-                                        <button type="button" class="voice-btn" onclick="startVoice('male_members')" title="Speak Number"><i class="fas fa-microphone"></i></button>
+                                    <div class="form-group">
+                                        <label for="location">City / Village / District</label>
+                                        <div class="input-group-voice">
+                                            <input class="form-control" name="location" id="location" type="text" placeholder="e.g. Navrangpura, Ahmedabad" required>
+                                            <button type="button" class="voice-btn" onclick="startVoice('location')" title="Speak Location"><i class="fas fa-microphone"></i></button>
+                                        </div>
                                     </div>
                                 </div>
+
                                 <div class="col-sm-6">
                                     <div class="form-group input-group-voice">
-                                        <input class="form-control" name="female_members" id="female_members" type="text" placeholder="Female Members (Say 'Char', etc.)" required>
-                                        <button type="button" class="voice-btn" onclick="startVoice('female_members')" title="Speak Number"><i class="fas fa-microphone"></i></button>
+                                        <label for="male_members">Male Members</label>
+                                        <input class="form-control" name="male_members" id="male_members" type="text" placeholder="Say 'Four' etc." required>
+                                        <button type="button" class="voice-btn" style="top: 38px; transform: none;" onclick="startVoice('male_members')" title="Speak Number"><i class="fas fa-microphone"></i></button>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <div class="form-group input-group-voice">
+                                        <label for="female_members">Female Members</label>
+                                        <input class="form-control" name="female_members" id="female_members" type="text" placeholder="Say 'Six' etc." required>
+                                        <button type="button" class="voice-btn" style="top: 38px; transform: none;" onclick="startVoice('female_members')" title="Speak Number"><i class="fas fa-microphone"></i></button>
                                     </div>
                                 </div>
 
                                 <div class="col-12">
                                     <div class="form-group input-group-voice">
                                         <textarea class="form-control w-100" name="description" id="description" cols="30" rows="9" placeholder="Describe your business activities..." required></textarea>
-                                        <button type="button" class="voice-btn" style="top: 30px; transform: none;" onclick="startVoice('description')" title="Speak in your language"><i class="fas fa-microphone"></i></button>
+                                        <button type="button" class="voice-btn" onclick="startVoice('description')" title="Speak Description"><i class="fas fa-microphone"></i></button>
                                     </div>
                                 </div>
                             </div>
+
                             <div class="form-group mt-3">
                                 <button type="submit" class="button button-contactForm boxed-btn">Register Group</button>
                             </div>
-                        <p>Already have an account? <a href="{% url 'shg_login' %}" style="color: #09cc7f;">Login here</a></p>
+                            <p>Already have an account? <a href="{% url 'shg_login' %}" style="color: #09cc7f;">Login here</a></p>
                         </form>
                     </div>
 
@@ -234,8 +274,7 @@
         </div>
     </main>
 
-
-    <footer id="global-footer"></footer>
+    {% include 'footer.html' %}
 
     <div id="back-top" >
         <a title="Go to Top" href="#"> <i class="fas fa-level-up-alt"></i></a>
@@ -266,7 +305,6 @@
     <script src="./static/js/jquery.ajaxchimp.min.js"></script>
     <script src="./static/js/plugins.js"></script>
     <script src="./static/js/main.js"></script>
-
     <script src="./static/js/global-loader.js"></script>
 
     <script>
@@ -298,7 +336,7 @@
             recognition.interimResults = false;
 
             var btn = document.querySelector(`button[onclick="startVoice('${fieldId}')"]`);
-            btn.classList.add('listening');
+            if (btn) btn.classList.add('listening');
 
             var inputField = document.getElementById(fieldId);
             var originalPlaceholder = inputField.placeholder;
@@ -310,27 +348,26 @@
 
             recognition.onresult = function(event) {
                 var transcript = event.results[0][0].transcript;
-
-                // Directly write whatever the user said
                 inputField.value = transcript;
 
-                btn.classList.remove('listening');
+                if (btn) btn.classList.remove('listening');
                 inputField.placeholder = originalPlaceholder;
             };
 
             recognition.onerror = function(event) {
                 console.error("Voice Error: ", event.error);
-                btn.classList.remove('listening');
+                if (btn) btn.classList.remove('listening');
                 inputField.placeholder = originalPlaceholder;
             };
 
             recognition.onend = function() {
-                btn.classList.remove('listening');
+                if (btn) btn.classList.remove('listening');
                 inputField.placeholder = originalPlaceholder;
             };
 
             recognition.start();
         }
     </script>
+
 </body>
 </html>

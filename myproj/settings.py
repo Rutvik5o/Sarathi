@@ -51,11 +51,12 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'myproj.urls'
-
+import os
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+          'DIRS': [os.path.join(BASE_DIR, 'templates')],  # <--- THIS LINE IS CRITICAL
+
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -114,13 +115,25 @@ USE_I18N = True
 
 USE_TZ = True
 
+# Razorpay Settings (Test Keys)
+RAZORPAY_KEY_ID = 'rzp_test_VQhEfe2NCXbbwI'
+RAZORPAY_SECRET_KEY = '2ibreCYL78DA3kjOhobCvz0f'
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.1/howto/static-files/
 
 STATIC_URL = 'static/'
+# settings.py
 
+GEMINI_API_KEY = "AIzaSyA1TDucOzNq4Q8QkYziY4x_cGfX6riP-iY"
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+# settings.py
+
+# Keep user logged in for 2 weeks (in seconds)
+SESSION_COOKIE_AGE = 1209600
+
+# Ensure session is saved on every request
+SESSION_SAVE_EVERY_REQUEST = True

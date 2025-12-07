@@ -3,10 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title> Sarathi | Empowering Rural Entrepreneurs</title>
+    <title>Sarathi | SHG Connect</title>
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="manifest" href="site.webmanifest">
     <link rel="shortcut icon" type="image/x-icon" href="static/img/favicon.ico">
 
     <link rel="stylesheet" href="static/css/bootstrap.min.css">
@@ -25,504 +24,352 @@
     <link rel="stylesheet" href="static/css/style.css">
 
     <style>
-        .goog-logo-link { display: none !important; }
-        .goog-te-gadget { color: transparent !important; }
-        .goog-te-banner-frame.skiptranslate { display: none !important; }
-        body { top: 0px !important; }
+        /* --- 1. Top Language Bar Styles --- */
+        .language-top-bar {
+            background-color: #002d5b; /* Dark Blue */
+            padding: 10px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 999;
+            border-bottom: 2px solid #00C853;
+        }
+
+        /* Style the Google Dropdown */
+        #google_translate_element {
+            display: inline-block;
+            vertical-align: middle;
+        }
+
         #google_translate_element select {
-            background: transparent;
-            color: #6d767e;
-            border: none;
-            font-size: 14px;
-            font-weight: 500;
-            padding: 5px;
+            background: #fff;
+            color: #002d5b;
+            border: 2px solid #00C853;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
             outline: none;
             cursor: pointer;
-            font-family: "Muli", sans-serif;
-        }
-        #google_translate_element select option {
-            background-color: #fff;
-            color: #333;
         }
 
-        /* Fix for Logo Sizing */
-        .brand-logo-img {
-            max-height: 50px;
-            width: auto;
-        }
-        .brand-container {
+        /* Google branding clean up */
+        .goog-logo-link { display: none !important; }
+        .goog-te-gadget { color: transparent !important; }
+        .goog-te-gadget .goog-te-combo { margin: 0 !important; }
+        .goog-te-banner-frame.skiptranslate { display: none !important; }
+        body { top: 0px !important; }
+
+
+        /* --- 2. Instruction Modal Styles --- */
+        .instruction-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 99999;
             display: flex;
+            justify-content: center;
             align-items: center;
-            gap: 10px;
-            text-decoration: none;
         }
 
-        /* Fix for Join Button Icon */
-        .cal-btn i {
-            background: #00C853;
-            color: #fff;
-            width: 50px;
-            height: 50px;
-            line-height: 50px;
+        .instruction-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
             text-align: center;
-            border-radius: 50%;
-            display: inline-block;
-            margin-right: 10px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            animation: fadeIn 0.5s;
+            border-top: 5px solid #00C853;
+        }
+
+        .instruction-content img {
+            height: 70px;
+            margin-bottom: 20px;
+        }
+
+        .instruction-text-box {
+            text-align: left;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px solid #eee;
+            max-height: 300px; /* Scrollable if text gets too long */
+            overflow-y: auto;
+        }
+
+        .lang-row {
+            margin-bottom: 15px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        .lang-row:last-child { border-bottom: none; }
+
+        .lang-title { font-weight: bold; color: #002d5b; font-size: 18px; }
+
+        .lang-desc {
+            font-size: 15px;
+            color: #333;
+            margin-top: 5px;
+            line-height: 1.6;
+        }
+
+        .highlight-google {
+            color: #4285F4; /* Google Blue */
+            font-weight: bold;
+        }
+
+        .btn-understand {
+            background: #002d5b;
+            color: white;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-understand:hover {
+            background: #00C853;
+            transform: translateY(-2px);
+        }
+
+        .hidden { display: none !important; }
+        .blink_me { animation: blinker 1.5s linear infinite; }
+
+        @keyframes blinker { 50% { opacity: 0.5; } }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
+
     <div id="preloader-active">
         <div class="preloader d-flex align-items-center justify-content-center">
             <div class="preloader-inner position-relative">
                 <div class="preloader-circle"></div>
                 <div class="preloader-img pere-text">
-                    <img src="static/img/logo/loder.png" alt="">
+                    <img src="static/img/logo.jpg" alt="Sarathi">
                 </div>
             </div>
         </div>
     </div>
 
-    <header id="global-header"></header>
+    <div class="language-top-bar">
+        <span class="lang-instruction-text blink_me" style="color:white; margin-right:10px;">
+            Select Your Language / अपनी भाषा चुनें 👇
+        </span>
+        <div id="google_translate_element"></div>
+    </div>
+
+    <div id="instruction-modal" class="instruction-modal">
+        <div class="instruction-content">
+            <img src="static/img/logo.jpg" alt="Logo">
+            <h3 style="color: #002d5b; margin-bottom: 20px;">Welcome to Sarathi</h3>
+            <p style="margin-bottom: 15px; color:#555;">Please read instructions to change language:</p>
+
+            <div class="instruction-text-box">
+
+                <div class="lang-row">
+                    <div class="lang-title">🇮🇳 हिन्दी (Hindi)</div>
+                    <div class="lang-desc">
+                        हिन्दी चुनने के लिए, कृपया ऊपर ⬆️ <span class="highlight-google">Google</span> मेनू पर क्लिक करें और 'Hindi' चुनें।
+                    </div>
+                </div>
+
+                <div class="lang-row">
+                    <div class="lang-title">🇮🇳 ગુજરાતી (Gujarati)</div>
+                    <div class="lang-desc">
+                        ગુજરાતી પસંદ કરવા માટે, કૃપા કરીને ઉપર ⬆️ <span class="highlight-google">Google</span> મેનુ પર ક્લિક કરો અને 'Gujarati' પસંદ કરો.
+                    </div>
+                </div>
+
+                <div class="lang-row">
+                    <div class="lang-title">🇮🇳 मराठी (Marathi)</div>
+                    <div class="lang-desc">
+                        मराठी निवडण्यासाठी, कृपया वरती ⬆️ <span class="highlight-google">Google</span> मेनूवर क्लिक करा आणि 'Marathi' निवडा.
+                    </div>
+                </div>
+
+                 <div class="lang-row">
+                    <div class="lang-title">🇮🇳 తెలుగు (Telugu)</div>
+                    <div class="lang-desc">
+                        తెలుగు ఎంచుకోవడానికి, దయచేసి పైన ఉన్న ⬆️ <span class="highlight-google">Google</span> మెనుని క్లిక్ చేయండి.
+                    </div>
+                </div>
+
+                <div class="lang-row">
+                    <div class="lang-title">🇮🇳 தமிழ் (Tamil)</div>
+                    <div class="lang-desc">
+                        தமிழ் மொழியைத் தேர்வுசெய்ய, மேலே உள்ள ⬆️ <span class="highlight-google">Google</span> மெனுவைக் கிளிக் செய்யவும்.
+                    </div>
+                </div>
+
+                <div class="lang-row">
+                    <div class="lang-title">🇮🇳 বাংলা (Bengali)</div>
+                    <div class="lang-desc">
+                        বাংলা নির্বাচন করতে, দয়া করে উপরের ⬆️ <span class="highlight-google">Google</span> মেনুতে ক্লিক করুন।
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="btn-understand" onclick="closeModal()">Okay / ठीक है</button>
+        </div>
+    </div>
+
+    {% include 'header.html' %}
 
     <main>
-   <div class="slider-area">
-    <div class="slider-active">
-        <div class="single-slider slider-height d-flex align-items-center" style="background-image: none; background-color: #fff;">
+        <div class="slider-area">
+            <div class="slider-active">
+                <div class="single-slider slider-height d-flex align-items-center" style="background-color: #fff;">
+                    <div class="container">
+                        <div class="row align-items-center">
+                            <div class="col-xl-6 col-lg-6 col-md-10">
+                                <div class="hero__caption">
+                                    <h1 data-animation="fadeInUp" data-delay=".6s" style="color: #002d5b;">Empowering Rural SHG<br> Through Technology.</h1>
+                                    <p data-animation="fadeInUp" data-delay=".8s" style="color: #555;">We bridge the gap between Self-Help Groups (SHGs) and the global market.</p>
+                                    <div class="hero__btn">
+                                        <a href="services.html" class="btn hero-btn mb-10" data-animation="fadeInLeft" data-delay=".8s" style="background-color: #00C853; border: none;">Explore Products</a>
+                                        <a href="shg-registration/" class="cal-btn ml-15" data-animation="fadeInRight" data-delay="1.0s">
+                                            <p>Join as SHG</p>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-6 col-lg-6 d-none d-lg-block">
+                                <div class="hero-img-container" data-animation="fadeInRight" data-delay="0.6s" style="text-align: right;">
+                                    <img src="static/img/hero/img.png" alt="Hero" style="width: 100%; max-width: 600px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-area section-padding30">
             <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-xl-6 col-lg-6 col-md-10">
-                        <div class="hero__caption">
-                            <h1 data-animation="fadeInUp" data-delay=".6s" style="color: #002d5b;">Empowering Rural<br> Entrepreneurs.</h1>
-                            <p data-animation="fadeInUp" data-delay=".8s" style="color: #555;">We bridge the gap between Self-Help Groups (SHGs) and the global market using Voice AI and Smart Storytelling. Open to all genders and communities.</p>
-                            <div class="hero__btn">
-                                <a href="services.html" class="btn hero-btn mb-10" data-animation="fadeInLeft" data-delay=".8s" style="background-color: #00C853; border: none;">Explore Products</a>
-                                <a href="shg-registration/" class="cal-btn ml-15" data-animation="fadeInRight" data-delay="1.0s">
-                                    <i class="fas fa-users"></i>
-                                    <p>Join as SHG</p>
-                                </a>
+                <div class="row justify-content-center">
+                    <div class="col-xl-6 col-lg-7 col-md-10 col-sm-10">
+                        <div class="section-tittle text-center mb-80">
+                            <span>Our Mission</span>
+                            <h2>We Are On A Mission To Digitalize SHGs</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-4 col-md-6 col-sm-6">
+                        <div class="single-cat text-center mb-50">
+                            <div class="cat-icon"><span class="flaticon-null-1"></span></div>
+                            <div class="cat-cap">
+                                <h5><a href="#">Voice-First Platform</a></h5>
+                                <p>Register and list products using just your voice.</p>
                             </div>
                         </div>
                     </div>
-
-                    <div class="col-xl-6 col-lg-6 d-none d-lg-block">
-                        <div class="hero-img-container" data-animation="fadeInRight" data-delay="0.6s" style="text-align: right;">
-                            <img src="static/img/hero/img.png" alt="Empowered Rural Group" style="width: 100%; max-width: 600px; border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; box-shadow: 0 15px 30px rgba(0,0,0,0.1);">
+                    <div class="col-lg-4 col-md-6 col-sm-6">
+                        <div class="single-cat active text-center mb-50">
+                            <div class="cat-icon"><span class="flaticon-think"></span></div>
+                            <div class="cat-cap">
+                                <h5><a href="#">AI Image Processing</a></h5>
+                                <p>Enhance photos to e-commerce standards.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-6">
+                        <div class="single-cat text-center mb-50">
+                            <div class="cat-icon"><span class="flaticon-gear"></span></div>
+                            <div class="cat-cap">
+                                <h5><a href="#">Auto-Marketing</a></h5>
+                                <p>Generate social media posts automatically.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-</div>
 
-    <div class="service-area section-padding30">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-xl-6 col-lg-7 col-md-10 col-sm-10">
-                    <div class="section-tittle text-center mb-80">
-                        <span>Our Mission</span>
-                        <h2>We Are On A Mission To Digitalize SHGs</h2>
-                    </div>  
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-4 col-md-6 col-sm-6">
-                    <div class="single-cat text-center mb-50">
-                        <div class="cat-icon">
-                            <span class="flaticon-null-1"></span>
+        <section class="about-low-area section-padding2">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6 col-md-10">
+                        <div class="about-caption mb-50">
+                            <div class="section-tittle mb-35">
+                                <span>Empowering Artisans</span>
+                                <h2>Bringing Hidden Talent to the Spotlight</h2>
+                            </div>
+                            <p>Millions of talented women in rural SHGs struggle to sell their products.</p>
                         </div>
-                        <div class="cat-cap">
-                            <h5><a href="services.html">Voice-First Platform</a></h5>
-                            <p>Language is no barrier. SHG members can register and list products using just their voice in local languages.</p>
-                        </div>
+                        <a href="about.html" class="btn">Read Our Story</a>
                     </div>
-                </div>
-                <div class="col-lg-4 col-md-6 col-sm-6">
-                    <div class="single-cat active text-center mb-50">
-                        <div class="cat-icon">
-                            <span class="flaticon-think"></span>
-                        </div>
-                        <div class="cat-cap">
-                            <h5><a href="services.html">AI Image Processing</a></h5>
-                            <p>We automatically enhance photos taken on phones to professional e-commerce standards using AI noise reduction.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 col-sm-6">
-                    <div class="single-cat text-center mb-50">
-                        <div class="cat-icon">
-                            <span class="flaticon-gear"></span>
-                        </div>
-                        <div class="cat-cap">
-                            <h5><a href="services.html">Auto-Marketing</a></h5>
-                            <p>Our system generates social media posts and product stories automatically from the artisan's voice input.</p>
+                    <div class="col-lg-6 col-md-12">
+                        <div class="about-img ">
+                            <div class="about-font-img d-none d-lg-block">
+                                <img src="static/img/gallery/about2.png" alt="">
+                            </div>
+                            <div class="about-back-img ">
+                                <img src="static/img/gallery/about1.png" alt="">
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <section class="about-low-area section-padding2">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-6 col-md-10">
-                    <div class="about-caption mb-50">
-                        <div class="section-tittle mb-35">
-                            <span>Empowering Artisans</span>
-                            <h2>Bringing Hidden Talent to the Spotlight</h2>
-                        </div>
-                        <p>Millions of talented individuals in rural Self-Help Groups struggle to sell their products due to language barriers and lack of technical knowledge.</p>
-                        <p>We solve this by providing a platform where men and women can simply speak about their craft, and our AI handles the rest - translation, listing, and marketing.</p>
-                    </div>
-                    <a href="about.html" class="btn">Read Our Story</a>
-                </div>
-                <div class="col-lg-6 col-md-12">
-                    <div class="about-img ">
-                        <div class="about-font-img d-none d-lg-block">
-                            <img src="static/img/gallery/about2.png" alt="">
-                        </div>
-                        <div class="about-back-img ">
-                            <img src="static/img/gallery/about1.png" alt="">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <div class="our-cases-area section-padding30">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-xl-6 col-lg-7 col-md-10 col-sm-10">
-                    <div class="section-tittle text-center mb-80">
-                        <span>Our Impact</span>
-                        <h2>Driving Change in Rural Economy</h2>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-4 col-md-6 col-sm-6">
-                    <div class="single-cases mb-40">
-                        <div class="cases-img">
-                            <img src="static/img/gallery/case1.png" alt="">
-                        </div>
-                        <div class="cases-caption">
-                            <h3><a href="#">Digital Literacy for All</a></h3>
-                            <div class="single-skill mb-15">
-                                <div class="bar-progress">
-                                    <div id="bar1" class="barfiller">
-                                        <div class="tipWrap">
-                                            <span class="tip"></span>
-                                        </div>
-                                        <span class="fill" data-percentage="70"></span>
+        <div class="count-down-area pt-25 section-bg" data-background="static/img/gallery/section_bg02.png">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-12 col-md-12">
+                        <div class="count-down-wrapper" >
+                            <div class="row justify-content-between">
+                                <div class="col-lg-3 col-md-6 col-sm-6">
+                                    <div class="single-counter text-center">
+                                        <span class="counter color-green">6,200</span>
+                                        <span class="plus">+</span>
+                                        <p class="color-green">Artisans</p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6 col-sm-6">
+                                    <div class="single-counter text-center">
+                                        <span class="counter color-green">80</span>
+                                        <span class="plus">+</span>
+                                        <p class="color-green">SHG Groups</p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6 col-sm-6">
+                                    <div class="single-counter text-center">
+                                        <span class="counter color-green">256</span>
+                                        <span class="plus">+</span>
+                                        <p class="color-green">Villages</p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6 col-sm-6">
+                                    <div class="single-counter text-center">
+                                        <span class="counter color-green">5000</span>
+                                        <span class="plus">+</span>
+                                        <p class="color-green">Sold</p>
                                     </div>
                                 </div>
                             </div>
-                            <div class="prices d-flex justify-content-between">
-                                <p>Trained:<span> 500+</span></p>
-                                <p>Goal:<span> 1,000</span></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 col-sm-6">
-                    <div class="single-cases mb-40">
-                        <div class="cases-img">
-                            <img src="static/img/gallery/case2.png" alt="">
-                        </div>
-                        <div class="cases-caption">
-                            <h3><a href="#">Market Linkage for Crafts</a></h3>
-                            <div class="single-skill mb-15">
-                                <div class="bar-progress">
-                                    <div id="bar2" class="barfiller">
-                                        <div class="tipWrap">
-                                            <span class="tip"></span>
-                                        </div>
-                                        <span class="fill" data-percentage="25"></span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="prices d-flex justify-content-between">
-                                <p>Sold:<span> 2,000+</span></p>
-                                <p>Goal:<span> 10,000</span></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 col-sm-6">
-                    <div class="single-cases mb-40">
-                        <div class="cases-img">
-                            <img src="static/img/gallery/case3.png" alt="">
-                        </div>
-                        <div class="cases-caption">
-                            <h3><a href="#">Sustainable Income Generation</a></h3>
-                            <div class="single-skill mb-15">
-                                <div class="bar-progress">
-                                    <div id="bar3" class="barfiller">
-                                        <div class="tipWrap">
-                                            <span class="tip"></span>
-                                        </div>
-                                        <span class="fill" data-percentage="50"></span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="prices d-flex justify-content-between">
-                                <p>Revenue:<span> $20k</span></p>
-                                <p>Goal:<span> $50k</span></p>
-                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-
-    <section class="featured-job-area section-padding30 section-bg2" data-background="static/img/gallery/section_bg03.png">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-xl-7 col-lg-9 col-md-10 col-sm-12">
-                    <div class="section-tittle text-center mb-80">
-                        <span>Upcoming Events</span>
-                        <h2>Join our Exhibitions & Workshops</h2>
-                    </div>
-                </div>
-            </div>
-            <div class="row justify-content-center">
-                <div class="col-lg-9 col-md-12">
-                    <div class="single-job-items mb-30">
-                        <div class="job-items">
-                            <div class="company-img">
-                                <a href="#"><img src="static/img/gallery/socialEvents1.png" alt=""></a>
-                            </div>
-                            <div class="job-tittle">
-                                <a href="#"><h4>National Handloom Expo</h4></a>
-                                <ul>
-                                    <li><i class="far fa-clock"></i>10:00 AM - 8:00 PM</li>
-                                    <li><i class="fas fa-sort-amount-down"></i>15.12.2025</li>
-                                    <li><i class="fas fa-map-marker-alt"></i>Ahmedabad, Gujarat</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-9 col-md-12">
-                    <div class="single-job-items mb-30">
-                        <div class="job-items">
-                            <div class="company-img">
-                                <a href="#"><img src="static/img/gallery/socialEvents2.png" alt=""></a>
-                            </div>
-                            <div class="job-tittle">
-                                <a href="#"><h4>Digital Training for SHGs</h4></a>
-                                <ul>
-                                    <li><i class="far fa-clock"></i>11:00 AM - 2:00 PM</li>
-                                    <li><i class="fas fa-sort-amount-down"></i>20.12.2025</li>
-                                    <li><i class="fas fa-map-marker-alt"></i>Online Webinar</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <div class="team-area pt-160 pb-160">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-xl-6 col-lg-7 col-md-10 col-sm-10">
-                    <div class="section-tittle section-tittle2 text-center mb-70">
-                        <span>Success Stories</span>
-                        <h2>Meet Our SHG Leaders</h2>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="single-team mb-30">
-                        <div class="team-img">
-                            <img src="static/img/gallery/team1.png" alt="">
-                        </div>
-                        <div class="team-caption">
-                            <h3><a href="#">Suman Devi</a></h3>
-                            <p>Bamboo Crafts Leader</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="single-team mb-30">
-                        <div class="team-img">
-                            <img src="static/img/gallery/team2.png" alt="">
-                        </div>
-                        <div class="team-caption">
-                            <h3><a href="#">Radha Ben</a></h3>
-                            <p>Textile Group Head</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="single-team mb-30">
-                        <div class="team-img">
-                            <img src="static/img/gallery/team3.png" alt="">
-                        </div>
-                        <div class="team-caption">
-                            <h3><a href="#">Ramesh Kumar</a></h3>
-                            <p>Organic Spices</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="single-team mb-30">
-                        <div class="team-img">
-                            <img src="static/img/gallery/team4.png" alt="">
-                        </div>
-                        <div class="team-caption">
-                            <h3><a href="#">Geeta Verma</a></h3>
-                            <p>Pottery Expert</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <section class="wantToWork-area ">
-        <div class="container">
-            <div class="wants-wrapper w-padding2  section-bg" data-background="static/img/gallery/section_bg01.png">
-                <div class="row align-items-center justify-content-between">
-                    <div class="col-xl-5 col-lg-9 col-md-8">
-                        <div class="wantToWork-caption wantToWork-caption2">
-                            <h2>Support Rural Innovation Today</h2>
-                        </div>
-                    </div>
-                    <div class="col-xl-2 col-lg-3 col-md-4">
-                        <a href="register-user/" class="btn white-btn f-right sm-left">Become A Buyer</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <div class="testimonial-area testimonial-padding">
-        <div class="container">
-            <div class="row d-flex justify-content-center">
-                <div class="col-xl-8 col-lg-8 col-md-10">
-                    <div class="h1-testimonial-active dot-style">
-                        <div class="single-testimonial text-center">
-                            <div class="testimonial-caption ">
-                                <div class="testimonial-founder">
-                                    <div class="founder-img mb-40">
-                                        <img src="static/img/gallery/testimonial.png" alt="">
-                                        <span>Rupa Ben</span>
-                                        <p>SHG Member, Gujarat</p>
-                                    </div>
-                                </div>
-                                <div class="testimonial-top-cap">
-                                    <p>“I never knew English, but with this voice app, I can list my handmade products online. Last month, our group sold items to customers in Mumbai and Delhi. It has changed our lives.”</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <section class="home-blog-area section-padding30">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-xl-5 col-lg-6 col-md-9 col-sm-10">
-                    <div class="section-tittle text-center mb-90">
-                        <span>Stories of Change</span>
-                        <h2>Latest from our Artisans</h2>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-xl-6 col-lg-6 col-md-6">
-                    <div class="home-blog-single mb-30">
-                        <div class="blog-img-cap">
-                            <div class="blog-img">
-                                <img src="static/img/gallery/home-blog1.png" alt="">
-                                <div class="blog-date text-center">
-                                    <span>24</span>
-                                    <p>Nov</p>
-                                </div>
-                            </div>
-                            <div class="blog-cap">
-                                <p>Artisan Spotlight</p>
-                                <h3><a href="blog_details.html">How Madhubani Art is going Global via Digital Platforms</a></h3>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-6 col-lg-6 col-md-6">
-                    <div class="home-blog-single mb-30">
-                        <div class="blog-img-cap">
-                            <div class="blog-img">
-                                <img src="static/img/gallery/home-blog2.png" alt="">
-                                <div class="blog-date text-center">
-                                    <span>10</span>
-                                    <p>Dec</p>
-                                </div>
-                            </div>
-                            <div class="blog-cap">
-                                <p>Tech for Good</p>
-                                <h3><a href="blog_details.html">Using Voice AI to bridge the language gap for rural entrepreneurs</a></h3>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <div class="count-down-area pt-25 section-bg" data-background="static/img/gallery/section_bg02.png">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-12 col-md-12">
-                    <div class="count-down-wrapper" >
-                        <div class="row justify-content-between">
-                            <div class="col-lg-3 col-md-6 col-sm-6">
-                                <div class="single-counter text-center">
-                                    <span class="counter color-green">6,200</span>
-                                    <span class="plus">+</span>
-                                    <p class="color-green">Artisans Joined</p>
-                                </div>
-                            </div>
-                            <div class="col-lg-3 col-md-6 col-sm-6">
-                                <div class="single-counter text-center">
-                                    <span class="counter color-green">80</span>
-                                    <span class="plus">+</span>
-                                    <p class="color-green">SHG Groups</p>
-                                </div>
-                            </div>
-                            <div class="col-lg-3 col-md-6 col-sm-6">
-                                <div class="single-counter text-center">
-                                    <span class="counter color-green">256</span>
-                                    <span class="plus">+</span>
-                                    <p class="color-green">Villages Covered</p>
-                                </div>
-                            </div>
-                            <div class="col-lg-3 col-md-6 col-sm-6">
-                                <div class="single-counter text-center">
-                                    <span class="counter color-green">5000</span>
-                                    <span class="plus">+</span>
-                                    <p class="color-green">Products Sold</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
     </main>
 
-    <footer id="global-footer"></footer>
+    {% include 'footer.html' %}
 
-    <div id="back-top" >
+    <div id="back-top">
         <a title="Go to Top" href="#"> <i class="fas fa-level-up-alt"></i></a>
     </div>
 
@@ -551,8 +398,26 @@
     <script src="./static/js/jquery.ajaxchimp.min.js"></script>
     <script src="./static/js/plugins.js"></script>
     <script src="./static/js/main.js"></script>
-
     <script src="./static/js/global-loader.js"></script>
 
-    </body>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                // Added: Punjabi, Bhojpuri, Odia, Assamese, Kannada, Malayalam, Telugu, Tamil, etc.
+                includedLanguages: 'en,hi,bn,te,mr,ta,ur,gu,kn,ml,or,pa,as,mai,sat,doi,gom,sd,sa,bho',
+                layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <script>
+        function closeModal() {
+            document.getElementById('instruction-modal').classList.add('hidden');
+        }
+    </script>
+
+</body>
 </html>

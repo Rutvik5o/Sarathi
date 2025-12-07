@@ -64,8 +64,8 @@ def process_shg_image(image_file):
 
         # 7. Resize & Center Product
         # Fit to 85% of canvas
-        max_w = int(target_w * 0.85)
-        max_h = int(target_h * 0.85)
+        max_w = int(target_w * 0.98)
+        max_h = int(target_h * 0.98)
         cutout_cropped.thumbnail((max_w, max_h), Image.Resampling.LANCZOS)
 
         obj_w, obj_h = cutout_cropped.size

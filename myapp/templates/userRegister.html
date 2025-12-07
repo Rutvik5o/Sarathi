@@ -26,13 +26,41 @@
     <link rel="stylesheet" href="static/css/style.css">
 
     <!-- Custom Styles -->
-    <style>
+      <style>
+        /* 1. FIX HEADER OVERLAP */
         .header-sticky { z-index: 9999 !important; background: #fff; }
-        body, p, span, a, li, label { font-weight: 500 !important; color: #000 !important; }
-        .form-control { font-weight: 600 !important; color: #000 !important; border: 2px solid #ddd; }
-        ::placeholder { font-weight: 500 !important; color: #666 !important; opacity: 1; }
-        h1, h2, h3, h4, h5, h6 { font-weight: 800 !important; color: #000 !important; }
 
+        /* 2. TEXT VISIBILITY (Scoping) */
+        /* Apply bold/black text ONLY inside <main>, so we don't break the Footer */
+        main p, main span, main li, main label {
+            font-weight: 500 !important;
+            color: #000 !important;
+        }
+
+        /* Inputs */
+        .form-control {
+            font-weight: 600 !important;
+            color: #000 !important;
+            border: 2px solid #ddd;
+        }
+
+        /* Headings */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 800 !important;
+            color: #000 !important;
+        }
+
+        /* 3. FOOTER PROTECTION */
+        /* Force footer text to be white/light so it is visible on dark background */
+        footer p, footer span, footer a, footer li, footer i, footer h3, footer h4 {
+            color: #fff !important; /* Change this to #ccc if you want grey */
+        }
+        footer a:hover {
+            color: #09cc7f !important; /* Theme color on hover */
+        }
+
+        /* 4. UTILS */
+        ::placeholder { font-weight: 500 !important; color: #666 !important; opacity: 1; }
         .goog-logo-link, .goog-te-gadget, .goog-te-banner-frame { display: none !important; }
         body { top: 0px !important; }
     </style>
@@ -44,14 +72,14 @@
             <div class="preloader-inner position-relative">
                 <div class="preloader-circle"></div>
                 <div class="preloader-img pere-text">
-                    <img src="static/img/logo/loder.png" alt="">
+                    <img src="static/img/logo.jpg" alt="">
                 </div>
             </div>
         </div>
     </div>
 
     <!-- GLOBAL HEADER -->
-    <header id="global-header"></header>
+  {% include 'header.html' %}
 
     <main>
         <!-- Hero Start -->
@@ -148,7 +176,7 @@
                             <div class="form-group mt-3">
                                 <button type="submit" class="button button-contactForm boxed-btn">Sign Up</button>
                             </div>
-                            <p>Already have an account? <a href="#" style="color: #09cc7f;">Login here</a></p>
+                          <p>Already have an account? <a href="{% url 'user_login' %}" style="color: #09cc7f;">Login here</a></p>
                         </form>
                     </div>
 
@@ -175,8 +203,8 @@
     </main>
 
     <!-- GLOBAL FOOTER -->
-    <footer id="global-footer"></footer>
 
+{% include 'footer.html' %}
     <!-- Scroll Up -->
     <div id="back-top" >
         <a title="Go to Top" href="#"> <i class="fas fa-level-up-alt"></i></a>
@@ -211,5 +239,6 @@
 
     <!-- GLOBAL LOADER -->
     <script src="./static/js/global-loader.js"></script>
+
 </body>
 </html>

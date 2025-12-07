@@ -1,0 +1,126 @@
+<header>
+    <div class="header-area">
+        <div class="main-header">
+
+            <div class="header-top d-none d-lg-block">
+                <div class="container-fluid">
+                    <div class="col-xl-12">
+                        <div class="row d-flex justify-content-between align-items-center">
+                            <div class="header-info-left d-flex">
+                                <ul>
+                                    <li>Phone: +91 98765 43210</li>
+                                    <li>Email: support@sarathi.org</li>
+                                </ul>
+                                <div class="header-social">
+                                    <ul>
+                                        <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                                        <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                                        <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="header-info-right d-flex align-items-center">
+                                <div class="select-this">
+                                    <div id="google_translate_element"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-bottom header-sticky">
+                <div class="container-fluid">
+                    <div class="row align-items-center">
+
+                        <div class="col-xl-3 col-lg-3">
+                            <div class="logo">
+                                <a href="/" style="display: flex; align-items: center; text-decoration: none;">
+                                    <img src="/static/img/logo.jpg" alt="Logo" style="height: 60px; width: auto;">
+                                    <span style="font-size: 28px; font-weight: 800; color: #002d5b; margin-left: 10px;">Sarathi</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-9 col-lg-9">
+                            <div class="d-flex align-items-center justify-content-end">
+
+                                <div class="main-menu d-none d-lg-block" style="margin-right: 30px;">
+                                    <nav>
+                                        <ul id="navigation" style="display: flex; align-items: center; margin: 0; padding: 0;">
+                                            <li style="margin-right: 30px;">
+                                                <a href="{% if request.session.role == 'shg' %}{% url 'shg_dashboard' %}{% elif request.session.role == 'user' %}{% url 'marketplace' %}{% else %}/{% endif %}" style="color: #002d5b; font-weight: 600;">
+                                                    Home
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="/marketplace" style="color: #002d5b; font-weight: 600;">Products</a>
+                                            </li>
+                                        </ul>
+                                    </nav>
+                                </div>
+
+                                <div class="header-right-btn d-none d-lg-block">
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+
+                                        {% if request.session.log_id %}
+
+                                            {% if request.session.role == 'user' %}
+                                                <a href="{% url 'my_orders' %}"
+                                                   style="background: #000; color: #fff; padding: 8px 18px; border-radius: 50px; font-size: 14px; font-weight: 600; text-decoration: none; display: flex; align-items: center; height: 40px;">
+                                                    <i class="fas fa-box-open" style="margin-right: 6px;"></i> Orders
+                                                </a>
+                                            {% endif %}
+
+                                            <a href="{% if request.session.role == 'shg' %}{% url 'shg_dashboard' %}{% else %}{% url 'marketplace' %}{% endif %}"
+                                               title="{{ request.session.log_name }}"
+                                               style="background: #09cc7f; color: #fff; padding: 8px 18px; border-radius: 50px; font-size: 14px; font-weight: 600; text-decoration: none; display: flex; align-items: center; height: 40px;">
+                                                <i class="fas fa-user" style="margin-right: 6px;"></i> {{ request.session.log_name|truncatechars:12 }}
+                                            </a>
+
+                                            <a href="{% url 'logoutshg' %}"
+                                               title="Logout"
+                                               style="background: #fff; color: #dc3545; border: 1px solid #dc3545; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: 0.3s;">
+                                                <i class="fas fa-power-off"></i>
+                                            </a>
+
+                                        {% else %}
+                                            <a href="{% url 'register_shg' %}"
+                                               style="background: #09cc7f; color: #fff; padding: 10px 25px; border-radius: 5px; font-weight: 600; text-decoration: none;">
+                                                SHG Portal
+                                            </a>
+
+                                            <a href="{% url 'user_register' %}"
+                                               style="background: #002d5b; color: #fff; padding: 10px 25px; border-radius: 5px; font-weight: 600; text-decoration: none;">
+                                                Login / Signup
+                                            </a>
+                                        {% endif %}
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="mobile_menu d-block d-lg-none"></div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,hi,gu,bn,mr,ta,te,kn,ml',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+</script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
