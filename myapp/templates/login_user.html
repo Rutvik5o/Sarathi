@@ -1,0 +1,121 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+<head>
+    <meta charset="utf-8">
+    <title> Sarathi | User Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" type="image/x-icon" href="/static/img/favicon.ico">
+
+    <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+        /* --- Login Box Styles --- */
+        .login-box {
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            margin-top: 50px;
+            margin-bottom: 50px;
+        }
+        .form-control {
+            height: 50px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+        }
+        .login-btn {
+            background: #002d5b;
+            color: #fff;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 5px;
+        }
+        .login-btn:hover {
+            background: #00C853;
+        }
+
+        /* --- FOOTER FIXES (Force White Text) --- */
+        footer {
+            background-color: #002d5b !important; /* Theme Dark Blue */
+            color: #ffffff !important;
+        }
+        /* Force all footer text elements to be white */
+        footer p, footer a, footer span, footer h3, footer h4, footer li, footer i {
+            color: #ffffff !important;
+        }
+        footer a:hover {
+            color: #09cc7f !important; /* Green on hover */
+        }
+    </style>
+</head>
+<body>
+
+    {% include 'header.html' %}
+
+    <main>
+        <div class="slider-area2">
+            <div class="slider-height2 d-flex align-items-center">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="hero-cap hero-cap2 pt-20 text-center">
+                                <h2>User Login</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6 col-md-8">
+                    <div class="login-box">
+                        <div class="text-center mb-4">
+                            <h3 style="color: #002d5b;">Welcome Back!</h3>
+                            <p>Login to explore handmade products.</p>
+                        </div>
+
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="alert alert-danger">{{ message }}</div>
+                            {% endfor %}
+                        {% endif %}
+
+                        <form action="{% url 'user_login' %}" method="POST">
+                            {% csrf_token %}
+
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" name="email" class="form-control" placeholder="Enter your email" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" name="password" class="form-control" placeholder="Enter your password" required>
+                            </div>
+
+                            <button type="submit" class="login-btn">Login</button>
+
+                            <div class="text-center mt-3">
+                                <p>New user? <a href="{% url 'user_register' %}" style="color: #00C853; font-weight: bold;">Create an Account</a></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    {% include 'footer.html' %}
+
+    <script src="/static/js/vendor/jquery-1.12.4.min.js"></script>
+    <script src="/static/js/bootstrap.min.js"></script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

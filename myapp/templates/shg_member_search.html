@@ -1,0 +1,274 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="zxx">
+<head>
+    <meta charset="utf-8">
+    <title>Sarathi | Recruit Artisans</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* --- PAGE SPECIFIC STYLES --- */
+        body { background-color: #f9f9f9; }
+
+        /* Filter Box */
+        .filter-area {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 50px;
+            margin-top: -50px; /* Overlap Hero slightly */
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Artisan Card Style */
+        .artisan-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            height: 100%; /* Equal height for flex alignment */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .artisan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Image Wrapper */
+        .card-img-wrapper {
+            height: 220px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .artisan-card:hover .card-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .badge-cat {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #09cc7f; /* Theme Green */
+            color: white;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 2;
+        }
+
+        /* Card Content */
+        .card-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .location-text {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        /* Action Buttons */
+        .btn-request {
+            background: #002d5b;
+            color: white;
+            border-radius: 50px;
+            padding: 10px 0;
+            width: 100%;
+            font-weight: 600;
+            border: none;
+            transition: 0.3s;
+        }
+        .btn-request:hover {
+            background: #004080;
+            color: white;
+        }
+
+        /* --- CONTACT REVEAL BOX --- */
+        .contact-reveal {
+            background: #e8f5e9;
+            border: 1px solid #c8e6c9;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: auto; /* Push to bottom */
+        }
+
+        .contact-reveal a { text-decoration: none; }
+
+        /* --- FOOTER OVERRIDES (Force Colors) --- */
+        footer {
+            background-color: #002d5b !important;
+            color: #ffffff !important;
+        }
+        footer p, footer a, footer span, footer h3, footer h4, footer li, footer i {
+            color: #ffffff !important;
+        }
+        footer a:hover { color: #09cc7f !important; }
+    </style>
+</head>
+<body>
+
+    {% include 'header.html' %}
+
+    <main>
+        <div class="slider-area2">
+            <div class="slider-height2 d-flex align-items-center">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="hero-cap hero-cap2 pt-20 text-center">
+                                <h2>Recruit Artisans</h2>
+                                <p style="color: rgba(255,255,255,0.8); font-size: 18px;">Find skilled members for your SHG</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container pb-50">
+
+            <div class="filter-area">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h4 style="font-weight: 700; color: #002d5b; margin-bottom: 0;">Filter Candidates</h4>
+                        <p class="mb-0 text-muted">Select a category to find specific skills.</p>
+                    </div>
+                    <div class="col-lg-6">
+                        <form method="GET" class="d-flex mt-3 mt-lg-0">
+                            <select name="category" class="form-control mr-3" style="height: 50px; border-radius: 5px;">
+                                <option value="">Show All Categories</option>
+                                <option value="crafts" {% if selected_category == 'crafts' %}selected{% endif %}>Handicrafts & Art</option>
+                                <option value="food" {% if selected_category == 'food' %}selected{% endif %}>Organic Food & Pickles</option>
+                                <option value="textile" {% if selected_category == 'textile' %}selected{% endif %}>Clothing & Textiles</option>
+                                <option value="decor" {% if selected_category == 'decor' %}selected{% endif %}>Home Decoration</option>
+                            </select>
+                            <button type="submit" class="btn" style="padding: 12px 30px; border-radius: 5px;">Filter</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-12">
+                    <a href="{% url 'shg_dashboard' %}" style="color: #002d5b; font-weight: 600;">
+                        <i class="fas fa-arrow-left"></i> Back to Dashboard
+                    </a>
+                </div>
+            </div>
+
+            <div class="row">
+                {% for artisan in artisans %}
+                <div class="col-lg-4 col-md-6">
+                    <div class="artisan-card">
+
+                        <div class="card-img-wrapper">
+                            <span class="badge-cat">{{ artisan.category|title }}</span>
+                            {% if artisan.product_image %}
+                                <img src="{{ artisan.product_image.url }}" alt="{{ artisan.product_name }}">
+                            {% else %}
+                                <div style="height:100%; background:#eee; display:flex; align-items:center; justify-content:center;">
+                                    <i class="fas fa-image fa-3x text-muted"></i>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="card-content">
+                            <h4 style="font-weight: 700; font-size: 20px;">{{ artisan.product_name }}</h4>
+
+                            <div class="location-text">
+                                <i class="fas fa-map-marker-alt" style="color:#09cc7f;"></i> {{ artisan.location }}
+                            </div>
+
+                            <p style="font-size: 14px; color: #555; line-height: 1.5; margin-bottom: 20px;">
+                                {{ artisan.description|truncatechars:80 }}
+                            </p>
+
+                            <div style="flex-grow:1;"></div> <hr style="border-top: 1px dashed #ddd; margin: 0 0 15px 0;">
+
+                            {% if artisan.request_status == 'accepted' %}
+                                <div class="contact-reveal">
+                                    <h6 style="color: #2e7d32; font-weight: 700; margin-bottom: 8px;">
+                                        <i class="fas fa-check-circle"></i> Connected!
+                                    </h6>
+
+                                    <div style="font-size: 18px; font-weight: bold; color: #333; margin-bottom: 5px;">
+                                        <a href="tel:{{ artisan.user.phone_number }}" style="color: #333;">
+                                            <i class="fas fa-phone-alt" style="color: #2e7d32;"></i> {{ artisan.user.phone_number }}
+                                        </a>
+                                    </div>
+
+                                    <div style="font-size: 13px; color: #555;">
+                                        <i class="fas fa-user"></i> {{ artisan.user.full_name }}
+                                    </div>
+
+                                    <a href="https://wa.me/91{{ artisan.user.phone_number }}" target="_blank" class="btn btn-sm mt-3" style="background-color: #25D366; color: white; border-radius: 50px; font-size: 12px; width: 100%;">
+                                        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                                    </a>
+                                </div>
+
+                            {% elif artisan.request_status == 'pending' %}
+                                <button class="btn" style="background: #fff3cd; width: 100%; border-radius: 50px; cursor: not-allowed; color: #856404; border: 1px solid #ffeeba;" disabled>
+                                    <i class="fas fa-clock"></i> Request Sent (Waiting)
+                                </button>
+
+                            {% else %}
+                                <form action="{% url 'send_connect_request' artisan.id %}" method="POST">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn-request">
+                                        <i class="fas fa-user-plus"></i> Request Contact Info
+                                    </button>
+                                </form>
+                            {% endif %}
+                            </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center py-5">
+                    <div style="opacity: 0.6;">
+                        <i class="fas fa-search fa-4x mb-3 text-muted"></i>
+                        <h3>No artisans found.</h3>
+                        <p>Try changing the filter or invite users to showcase their craft.</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+        </div>
+    </main>
+
+    {% include 'footer.html' %}
+
+    <script src="{% static 'js/vendor/jquery-1.12.4.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>

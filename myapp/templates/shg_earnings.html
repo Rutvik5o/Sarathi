@@ -1,0 +1,188 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+<head>
+    <meta charset="utf-8">
+    <title>Sarathi | My Earnings</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        .balance-card {
+            background: linear-gradient(135deg, #002d5b, #00509d);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0,45,91,0.2);
+        }
+        .balance-title { font-size: 16px; opacity: 0.8; }
+        .balance-amount { font-size: 40px; font-weight: 800; }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+            text-align: center;
+        }
+        .stat-val { font-size: 24px; font-weight: bold; color: #333; }
+
+        .form-section {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+    {% include 'header.html' %}
+
+    <main style="background: #f9f9f9; padding-bottom: 50px;">
+
+        <div class="slider-area2">
+            <div class="slider-height2 d-flex align-items-center">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="hero-cap hero-cap2 pt-20 text-center">
+                                <h2>My Earnings & Withdrawals</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mt-5">
+
+            <a href="{% url 'shg_dashboard' %}" class="btn btn-light mb-4"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+
+            {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} shadow-sm">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="row">
+                <div class="col-lg-7">
+
+                    <div class="balance-card">
+                        <div class="balance-title">Available for Withdrawal</div>
+                        <div class="balance-amount">₹ {{ available_balance }}</div>
+                        <div class="mt-2"><small>Lifetime Earnings: ₹ {{ total_revenue }}</small></div>
+                    </div>
+
+                    <h4 class="mb-3" style="color: #002d5b; font-weight: 700;">Recent Sales</h4>
+                    <div class="table-responsive bg-white p-3 rounded shadow-sm mb-5">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Qty</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in sold_items %}
+                                <tr>
+                                    <td>{{ item.product.name }}</td>
+                                    <td>{{ item.quantity }}</td>
+                                    <td class="text-success">+ ₹{{ item.price }}</td>
+                                    <td>{{ item.order.created_at|date:"d M, Y" }}</td>
+                                </tr>
+                                {% empty %}
+                                <tr><td colspan="4" class="text-center">No sales yet.</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4 class="mb-3" style="color: #002d5b; font-weight: 700;">Withdrawal History</h4>
+                    <div class="table-responsive bg-white p-3 rounded shadow-sm">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for w in withdrawals %}
+                                <tr>
+                                    <td>{{ w.request_date|date:"d M" }}</td>
+                                    <td>₹ {{ w.amount }}</td>
+                                    <td>
+                                        {% if w.status == 'Pending' %}
+                                            <span class="badge badge-warning">Pending</span>
+                                        {% else %}
+                                            <span class="badge badge-success">Paid</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr><td colspan="3" class="text-center">No withdrawals yet.</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="form-section">
+                        <h3 class="mb-4" style="color: #002d5b;">Withdraw Money</h3>
+                        <p class="text-muted mb-4">Enter your bank details to receive payment. Money is transferred within 2-3 business days.</p>
+
+                        <form method="POST">
+                            {% csrf_token %}
+
+                            <div class="form-group">
+                                <label>Amount to Withdraw (₹)</label>
+                                <input type="number" step="0.01" name="amount" class="form-control"
+                                       placeholder="Max: {{ available_balance }}" max="{{ available_balance }}" required>
+                                <small class="text-danger">Cannot exceed available balance.</small>
+                            </div>
+
+                            <hr>
+                            <h5 class="mb-3">Bank Details</h5>
+
+                            <div class="form-group">
+                                <label>Account Holder Name</label>
+                                <input type="text" name="holder_name" class="form-control" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Bank Name</label>
+                                <input type="text" name="bank_name" class="form-control" placeholder="e.g. SBI, HDFC" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Account Number</label>
+                                <input type="password" name="account_number" class="form-control" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>IFSC Code</label>
+                                <input type="text" name="ifsc" class="form-control" placeholder="e.g. SBIN0001234" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-success btn-block py-3 mt-3"
+                                    style="width:100%; font-size: 18px; font-weight: bold;">
+                                Request Withdrawal
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    {% include 'footer.html' %}
+</body>
+</html>

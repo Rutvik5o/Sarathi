@@ -1,0 +1,250 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <title>My Requests | Status</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #f4f7f6; /* Light grey background */
+        }
+
+        /* --- PRODUCT CARD STYLES --- */
+        .product-summary-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: none;
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .product-thumb {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .product-details {
+            padding: 20px 30px;
+            flex-grow: 1;
+        }
+
+        .badge-category {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* --- REQUEST CARD STYLES --- */
+        .req-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            border: 1px solid #eee;
+            transition: 0.3s;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .req-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+
+        /* Status Strip on left */
+        .req-card.pending { border-left: 5px solid #ff9800; }
+        .req-card.connected { border-left: 5px solid #09cc7f; }
+
+        .shg-initial {
+            width: 50px;
+            height: 50px;
+            background-color: #002d5b;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .btn-accept {
+            background-color: #09cc7f;
+            color: white;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            padding: 10px 20px;
+            width: 100%;
+            transition: 0.3s;
+        }
+        .btn-accept:hover { background-color: #00b36b; color: white; }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            color: #999;
+        }
+
+        /* --- FOOTER FIXES (FORCE COLORS) --- */
+        footer {
+            background-color: #002d5b !important; /* Theme Dark Blue */
+            color: #ffffff !important;
+            margin-top: auto; /* Push to bottom if content is short */
+        }
+
+        /* Force specific elements to be white */
+        footer p, footer a, footer span, footer h3, footer h4, footer li, footer i {
+            color: #ffffff !important;
+        }
+
+        /* Hover Effect */
+        footer a:hover {
+            color: #09cc7f !important; /* Theme Green */
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .product-summary-card { flex-direction: column; text-align: center; }
+            .product-thumb { width: 100%; height: 200px; }
+        }
+    </style>
+</head>
+<body class="d-flex flex-column" style="min-height: 100vh;">
+
+    {% include 'header.html' %}
+
+    <main class="flex-grow-1">
+        <div class="slider-area2" style="background: #002d5b; padding: 50px 0;">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 text-center text-white">
+                        <h2 style="color:white; font-weight:700;">Collaboration Status</h2>
+                        <p>Manage requests from SHGs who want to work with you.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container" style="margin-top: -50px; padding-bottom: 80px;">
+
+            {% if not my_product %}
+                <div class="card shadow p-5 text-center" style="border-radius: 15px;">
+                    <div class="mb-3">
+                        <i class="fas fa-box-open fa-4x" style="color: #ccc;"></i>
+                    </div>
+                    <h3>You haven't showcased a craft yet.</h3>
+                    <p class="text-muted">Upload your product details so SHGs can find you.</p>
+                    <a href="{% url 'submit_showcase' %}" class="btn btn-primary mt-3" style="background:#09cc7f; border:none; border-radius:50px; padding: 12px 30px;">
+                        Showcase Now
+                    </a>
+                </div>
+
+            {% else %}
+
+                <div class="product-summary-card">
+                    {% if my_product.product_image %}
+                        <img src="{{ my_product.product_image.url }}" alt="My Product" class="product-thumb">
+                    {% else %}
+                        <div class="product-thumb d-flex align-items-center justify-content-center bg-light">
+                            <i class="fas fa-image fa-2x text-muted"></i>
+                        </div>
+                    {% endif %}
+
+                    <div class="product-details">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge-category">{{ my_product.category }}</span>
+                            <small class="text-muted"><i class="fas fa-calendar-alt"></i> Posted on: {{ my_product.created_at|date:"d M, Y" }}</small>
+                        </div>
+                        <h3 style="margin-bottom: 5px;">{{ my_product.product_name }}</h3>
+                        <p class="text-muted mb-0"><i class="fas fa-map-marker-alt" style="color: #09cc7f;"></i> {{ my_product.location }}</p>
+                    </div>
+                    <div class="px-4 d-none d-md-block">
+                        <a href="{% url 'submit_showcase' %}" class="btn btn-outline-secondary btn-sm rounded-pill"><i class="fas fa-pen"></i> Edit</a>
+                    </div>
+                </div>
+
+                <h4 class="mb-4 font-weight-bold" style="color: #333;">Incoming SHG Requests</h4>
+
+                <div class="row">
+                    {% for req in incoming_requests %}
+                    <div class="col-lg-6 mb-4">
+                        <div class="req-card {% if req.status == 'accepted' %}connected{% else %}pending{% endif %}">
+                            <div class="card-body p-4">
+
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="shg-initial">
+                                        {{ req.shg_profile.shg_name|slice:":1" }}
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-0 font-weight-bold">{{ req.shg_profile.shg_name }}</h5>
+                                        <p class="text-muted small mb-0">{{ req.shg_profile.location }}</p>
+                                    </div>
+                                </div>
+
+                                <hr style="margin: 15px 0; border-top: 1px dashed #eee;">
+
+                                {% if req.status == 'pending' %}
+                                    <p style="font-size: 14px; color: #555; margin-bottom: 20px;">
+                                        <i class="fas fa-info-circle text-warning"></i>
+                                        They are interested in your <strong>{{ my_product.product_name }}</strong>.
+                                        Accept to share your phone number.
+                                    </p>
+                                    <a href="{% url 'accept_request' req.id %}" class="btn-accept text-center d-block text-decoration-none">
+                                        <i class="fas fa-check-circle"></i> Accept & Connect
+                                    </a>
+
+                                {% else %}
+                                    <div class="alert alert-success mb-0" style="border-radius: 10px; border:none; background: #e8f5e9;">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-check-circle fa-2x mr-3" style="color: #2e7d32;"></i>
+                                            <div>
+                                                <h6 class="text-success font-weight-bold mb-1">Connected!</h6>
+                                                <p class="mb-0 small text-success">
+                                                    SHG Contact: <strong>{{ req.shg_profile.phone_number }}</strong>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3 text-center">
+                                        <a href="tel:{{ req.shg_profile.phone_number }}" class="btn btn-outline-success btn-sm rounded-pill">
+                                            <i class="fas fa-phone-alt"></i> Call SHG
+                                        </a>
+                                    </div>
+                                {% endif %}
+
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                        <div class="col-12">
+                            <div class="empty-state">
+                                <i class="far fa-envelope-open fa-3x mb-3" style="color: #ddd;"></i>
+                                <h5>No requests yet.</h5>
+                                <p>We are showing your profile to SHGs. Check back soon!</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+
+            {% endif %}
+        </div>
+    </main>
+
+    {% include 'footer.html' %}
+</body>
+</html>

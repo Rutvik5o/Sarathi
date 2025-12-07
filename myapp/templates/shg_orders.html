@@ -1,0 +1,115 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+<head>
+    <meta charset="utf-8">
+    <title> Sarathi | Received Orders</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" type="image/x-icon" href="/static/img/favicon.ico">
+    <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+
+    {% include 'header.html' %}
+
+    <main>
+        <div class="slider-area2">
+            <div class="slider-height2 d-flex align-items-center">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="hero-cap hero-cap2 pt-20 text-center">
+                                <h2>Orders Received</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-padding30">
+            <div class="container">
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <a href="{% url 'shg_dashboard' %}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-12">
+                        {% if items %}
+                            <div class="table-responsive">
+                                <table class="table table-hover table-bordered">
+                                    <thead style="background: #002d5b; color: white;">
+                                        <tr>
+                                            <th>Order Date</th>
+                                            <th>Product Details</th>
+                                            <th>Customer Info</th>
+                                            <th>Delivery Address</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for item in items %}
+                                        <tr>
+                                            <td>
+                                                <strong>{{ item.order.created_at|date:"d M Y" }}</strong><br>
+                                                <small class="text-muted">ID: {{ item.order.transaction_id }}</small>
+                                            </td>
+
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    {% if item.product.processed_image %}
+                                                        <img src="{{ item.product.processed_image.url }}" width="50" height="50" style="border-radius:5px; margin-right:10px;">
+                                                    {% else %}
+                                                        <img src="/static/img/no-image.png" width="50" height="50" style="margin-right:10px;">
+                                                    {% endif %}
+                                                    <div>
+                                                        <h5 style="font-size:16px; margin:0;">{{ item.product.name }}</h5>
+                                                        <span class="badge badge-info">Qty: {{ item.quantity }}</span>
+                                                        <br>
+                                                        <small>Price: ₹ {{ item.price }}</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+
+                                            <td>
+                                                <i class="fas fa-user"></i> {{ item.order.user.full_name }}<br>
+                                                <i class="fas fa-phone"></i> {{ item.order.phone }}
+                                            </td>
+
+                                            <td style="max-width: 250px;">
+                                                {{ item.order.address }}
+                                            </td>
+
+                                            <td>
+                                                {% if item.order.status == 'Success' %}
+                                                    <span class="badge badge-success" style="font-size: 12px;">Paid & Confirmed</span>
+                                                {% else %}
+                                                    <span class="badge badge-warning">{{ item.order.status }}</span>
+                                                {% endif %}
+                                                <br>
+                                                <small class="text-muted">Mode: {{ item.order.payment_mode }}</small>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <div class="text-center p-5" style="background: #f9f9f9; border-radius: 10px;">
+                                <i class="fas fa-box-open fa-3x text-muted mb-3"></i>
+                                <h3>No Orders Received Yet</h3>
+                                <p>Once customers buy your products, they will appear here.</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    {% include 'footer.html' %}
+</body>
+</html>

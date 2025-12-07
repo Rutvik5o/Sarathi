@@ -1,0 +1,181 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+<head>
+    <meta charset="utf-8">
+    <title>Sarathi | {{ data.name }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        .product_image_area { padding-top: 40px; padding-bottom: 40px; }
+
+        /* --- BIG IMAGE CONTAINER --- */
+        .product_img_container {
+            background-color: #f8f9fa; /* Very light gray */
+            border-radius: 15px;
+            /* Removed large padding so image can be bigger */
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #dee2e6;
+
+            /* FORCE BIG HEIGHT */
+            height: 600px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product_img_container img {
+            width: 100%;
+            height: 100%;
+            /* 'contain' ensures the whole product is visible and as big as possible */
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        /* Slight Zoom on Hover */
+        .product_img_container:hover img {
+            transform: scale(1.03);
+        }
+
+        .ai-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #00C853;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 800;
+            z-index: 10;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        /* --- DETAILS SECTION --- */
+        .product_details { padding: 10px 20px; }
+        .product_details h3 { font-size: 36px; font-weight: 800; color: #002d5b; line-height: 1.2; }
+        .product_details h2 { font-size: 32px; color: #00C853; font-weight: bold; margin: 15px 0; }
+
+        .list li { margin-bottom: 10px; font-size: 16px; color: #555; }
+        .list li span { font-weight: bold; color: #002d5b; width: 110px; display: inline-block; }
+
+        /* Voice Card */
+        .voice-story-card {
+            background: #fff8e1;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 6px solid #ffc107;
+            margin: 30px 0;
+        }
+
+        .btn_3 {
+            background: #002d5b;
+            color: #fff;
+            padding: 18px 50px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 18px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            width: 100%; /* Full width button on mobile */
+        }
+        .btn_3:hover { background: #00C853; }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .product_img_container { height: 400px; } /* Smaller height on phone */
+        }
+    </style>
+</head>
+<body>
+    {% include 'header.html' %}
+
+    <div class="product_image_area">
+        <div class="container">
+            {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="product_img_container">
+                        {% if data.processed_image %}
+                            <div class="ai-badge"><i class="fas fa-magic"></i> AI Enhanced</div>
+                            <img src="{{ data.processed_image.url }}" alt="Enhanced Image">
+                        {% else %}
+                            <img src="{{ data.original_image.url }}" alt="Original Image">
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="product_details">
+                        <h3>{{ data.name }}</h3>
+                        <h2>₹ {{ data.price }}</h2>
+
+                        <ul class="list">
+                            <li><a href="#"><span>Category</span> : {{ data.get_category_display }}</a></li>
+                            <li><a href="#"><span>Availability</span> :
+                                {% if data.stock_quantity > 0 %}
+                                    <span style="color: green; font-weight:bold;">In Stock ({{ data.stock_quantity }})</span>
+                                {% else %}
+                                    <span style="color: red; font-weight:bold;">Out of Stock</span>
+                                {% endif %}
+                            </a></li>
+                            <li><a href="#"><span>SHG Group</span> : {{ data.shg.shg_name }}</a></li>
+                        </ul>
+
+                        <p style="margin-top: 25px; font-size: 16px; color: #666; line-height: 1.8;">
+                            {{ data.description }}
+                        </p>
+
+                        {% if data.audio_story %}
+                        <div class="voice-story-card">
+                            <h5 style="color: #d35400; font-weight: bold; font-size: 18px;">
+                                <i class="fas fa-microphone-alt"></i> Voice of the Artisan
+                            </h5>
+                            <p>Hear {{ data.shg.person_name }}'s story:</p>
+                            <audio controls style="width: 100%; margin-top: 10px;">
+                                <source src="{{ data.audio_story.url }}" type="audio/wav">
+                            </audio>
+                        </div>
+                        {% endif %}
+
+                        <div class="mt-4 pt-4 border-top">
+                            {% if data.stock_quantity > 0 %}
+                            <form action="{% url 'insert_into_cart' %}" method="POST">
+                                {% csrf_token %}
+                                <input type="hidden" name="pid" value="{{ data.id }}">
+
+                                <div class="d-flex align-items-center mb-4">
+                                    <label style="font-weight: bold; margin-right: 15px; font-size: 18px;">Quantity:</label>
+                                    <input type="number" name="Quantity" value="1" min="1" max="{{ data.stock_quantity }}"
+                                           style="width: 80px; padding: 10px; font-size: 18px; border-radius: 5px; border: 1px solid #ccc;">
+                                </div>
+
+                                <button type="submit" class="btn_3"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                            </form>
+                            {% else %}
+                                <div style="background:red; color:white; padding:15px; text-align:center; font-weight:bold;">SOLD OUT</div>
+                            {% endif %}
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% include 'footer.html' %}
+</body>
+</html>

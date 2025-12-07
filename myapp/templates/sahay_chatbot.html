@@ -1,0 +1,254 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Sarathi | Sahay AI Assistant</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* (CSS Remains the same) */
+        body { background-color: #f0f2f5; height: 100vh; display: flex; flex-direction: column; }
+        .chat-container { flex: 1; max-width: 800px; width: 100%; margin: 20px auto; background: #fff; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: flex; flex-direction: column; overflow: hidden; position: relative; }
+        .chat-header { background: linear-gradient(135deg, #002d5b, #00509d); color: white; padding: 15px 25px; display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid #00C853; }
+        .bot-info h4 { margin: 0; font-size: 18px; color: white; font-weight: bold; }
+        .bot-info small { opacity: 0.8; font-size: 12px; }
+        .online-dot { height: 10px; width: 10px; background-color: #00C853; border-radius: 50%; display: inline-block; margin-right: 5px; }
+        .chat-body { flex: 1; padding: 20px; overflow-y: auto; background-color: #e5ddd5; background-image: url('https://www.transparenttextures.com/patterns/subtle-white-feathers.png'); }
+        .message { margin-bottom: 20px; display: flex; flex-direction: column; max-width: 85%; animation: fadeIn 0.3s ease; }
+        .message.bot { align-self: flex-start; }
+        .message.user { align-self: flex-end; align-items: flex-end; }
+        .bubble { padding: 12px 18px; border-radius: 15px; font-size: 15px; line-height: 1.6; position: relative; word-wrap: break-word; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .bubble ul { padding-left: 20px; margin-bottom: 0; }
+        .bubble li { margin-bottom: 5px; }
+        .bot .bubble { background: #fff; border-top-left-radius: 0; color: #333; }
+        .user .bubble { background: #dcf8c6; border-top-right-radius: 0; color: #333; }
+        .suggestion-box { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+        .chip { background: #fff; border: 1px solid #00C853; color: #002d5b; padding: 8px 15px; border-radius: 20px; font-size: 13px; cursor: pointer; transition: 0.2s; font-weight: 600; }
+        .chip:hover { background: #00C853; color: white; }
+        .btn-speak { background: none; border: none; color: #555; font-size: 13px; margin-top: 5px; cursor: pointer; display: flex; align-items: center; gap: 5px; opacity: 0.7; transition: 0.2s; }
+        .btn-speak:hover { color: #002d5b; opacity: 1; }
+        .chat-footer { padding: 15px; background: #f0f2f5; display: flex; align-items: center; gap: 10px; }
+        .chat-input { flex: 1; padding: 12px 20px; border: none; border-radius: 30px; outline: none; font-size: 16px; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .btn-send { background: #002d5b; color: white; border: none; width: 45px; height: 45px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,45,91,0.3); }
+        .btn-send:hover { transform: scale(1.1); background: #00C853; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* HIDE GOOGLE TRANSLATE BANNER BUT KEEP FUNCTIONALITY */
+        .goog-te-banner-frame { display: none !important; }
+        body { top: 0px !important; }
+    </style>
+</head>
+<body>
+{% include 'header.html' %}
+
+    <div id="google_translate_element" style="display:none;"></div>
+
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="d-flex align-items-center">
+                <img src="/static/img/logo.jpg" width="45" height="45" style="border-radius: 50%; border: 2px solid white; margin-right: 15px;">
+                <div class="bot-info">
+                    <h4>Sahay (सहाय)</h4>
+                    <small><span class="online-dot"></span>Online • AI Powered</small>
+                </div>
+            </div>
+            <a href="{% url 'shg_dashboard' %}" class="btn btn-sm btn-outline-light" style="border-radius: 20px;" onclick="window.speechSynthesis.cancel()">
+                <i class="fas fa-times"></i> Close
+            </a>
+        </div>
+
+        <div class="chat-body" id="chatBox">
+            <div class="message bot">
+                <div class="bubble">
+                    <strong>Namaste! 🙏</strong><br>
+                    I am Sahay. Ask me about Government Schemes or Laws.
+                </div>
+                <button class="btn-speak" onclick="speakText(this.parentElement.querySelector('.bubble').innerText)">
+                    <i class="fas fa-volume-up"></i> Listen
+                </button>
+            </div>
+
+            <div class="message bot">
+                <div style="font-size: 13px; color: #666; margin-bottom: 5px; margin-left: 10px;">Try asking about:</div>
+                <div class="suggestion-box">
+                    <div class="chip" onclick="sendQuery('Government schemes for SHG')">Government Schemes</div>
+                    <div class="chip" onclick="sendQuery('How to get food license?')">Food License</div>
+                    <div class="chip" onclick="sendQuery('Subsidy for women')">Subsidies</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-footer">
+            <input type="text" id="userInput" class="chat-input" placeholder="Type a message..." autocomplete="off">
+            <button class="btn-send" onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="/static/js/vendor/jquery-1.12.4.min.js"></script>
+
+    <script src="/static/js/global-loader.js"></script>
+
+    <script>
+        const chatBox = document.getElementById('chatBox');
+        let synth = window.speechSynthesis;
+        let voices = [];
+
+        // Load voices explicitly
+        function loadVoices() {
+            voices = synth.getVoices();
+        }
+
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        // --- 1. Helper to get Current Google Translate Language ---
+        function getCurrentLanguage() {
+            let selectedLang = 'en'; // Default
+
+            // Read Google Cookie
+            const cookie = document.cookie.match('(^|;)\\s*googtrans\\s*=\\s*([^;]+)');
+            if (cookie && cookie[2]) {
+                // Extract code (e.g., '/en/gu' -> 'gu')
+                selectedLang = cookie[2].split('/').pop();
+            }
+            return selectedLang;
+        }
+
+        // --- 2. Smart Text-to-Speech (FIXED FOR GUJARATI) ---
+        function speakText(text) {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+
+            let tempDiv = document.createElement("div");
+            tempDiv.innerHTML = text;
+            let cleanText = tempDiv.innerText || tempDiv.textContent;
+
+            if (cleanText.trim() === "") return;
+
+            let utterance = new SpeechSynthesisUtterance(cleanText);
+
+            // Get Current App Language
+            let currentLang = getCurrentLanguage();
+            let targetLangCode = 'en-IN'; // Default
+
+            // Map Google Translate codes to Speech Synthesis codes
+            if (currentLang === 'hi') targetLangCode = 'hi-IN';
+            else if (currentLang === 'gu') targetLangCode = 'gu-IN';
+            else if (currentLang === 'bn') targetLangCode = 'bn-IN';
+            else if (currentLang === 'mr') targetLangCode = 'mr-IN';
+            else if (currentLang === 'ta') targetLangCode = 'ta-IN';
+            else if (currentLang === 'te') targetLangCode = 'te-IN';
+
+            // CRITICAL FIX: Set the language property on the utterance itself
+            // This forces the browser to try its best to pronounce it in that language
+            utterance.lang = targetLangCode;
+            utterance.rate = 0.9; // Slightly slower for clarity
+
+            // Try to find a specific voice object if available (Bonus)
+            if (voices.length > 0) {
+                let preferredVoice = voices.find(v => v.lang === targetLangCode);
+                if (preferredVoice) {
+                    utterance.voice = preferredVoice;
+                }
+            }
+
+            synth.speak(utterance);
+        }
+
+        // --- 3. Send Message Logic ---
+        function sendMessage() {
+            let input = document.getElementById('userInput');
+            let text = input.value.trim();
+            if(!text) return;
+            sendQuery(text);
+            input.value = '';
+        }
+
+        function sendQuery(text) {
+            appendMessage(text, 'user');
+            let loadingId = appendMessage('<i class="fas fa-spinner fa-spin"></i> Sahay is thinking...', 'bot');
+            let currentLang = getCurrentLanguage();
+
+            $.ajax({
+                url: "{% url 'sahay_chat_api' %}",
+                type: "POST",
+                data: {
+                    'message': text,
+                    'language': currentLang,
+                    'csrfmiddlewaretoken': '{{ csrf_token }}'
+                },
+                success: function(response) {
+                    let loadingEl = document.getElementById(loadingId);
+                    if(loadingEl) loadingEl.remove();
+
+                    if(response.status === 'success') {
+                        let aiText = "";
+                        response.data.forEach(item => {
+                            if (item.content) aiText += item.content;
+                        });
+
+                        if(aiText) {
+                            appendMessage(aiText, 'bot', true);
+                        } else {
+                            appendMessage("I found information, but it is empty.", 'bot');
+                        }
+                    } else {
+                        appendMessage("Sorry, I encountered an error.", 'bot');
+                    }
+                },
+                error: function() {
+                    let loadingEl = document.getElementById(loadingId);
+                    if(loadingEl) loadingEl.remove();
+                    appendMessage("⚠️ Network error. Please check your connection.", 'bot');
+                }
+            });
+        }
+
+        function appendMessage(htmlContent, sender, withSpeakBtn=false) {
+            let msgDiv = document.createElement('div');
+            msgDiv.className = `message ${sender}`;
+            let id = 'msg-' + new Date().getTime();
+            msgDiv.id = id;
+
+            let bubble = `<div class="bubble">${htmlContent}</div>`;
+            let speakBtnHtml = "";
+
+            if(sender === 'bot' && withSpeakBtn) {
+                speakBtnHtml = `
+                    <button class="btn-speak" id="btn-${id}">
+                        <i class="fas fa-volume-up"></i> Listen
+                    </button>
+                `;
+            }
+
+            msgDiv.innerHTML = bubble + speakBtnHtml;
+            chatBox.appendChild(msgDiv);
+
+            if(sender === 'bot' && withSpeakBtn) {
+                let btn = document.getElementById(`btn-${id}`);
+                if(btn) {
+                    btn.onclick = function() {
+                        let textToRead = this.parentElement.querySelector('.bubble').innerHTML;
+                        speakText(textToRead);
+                    };
+                }
+            }
+
+            chatBox.scrollTo({ top: chatBox.scrollHeight, behavior: 'smooth' });
+            return id;
+        }
+
+        document.getElementById("userInput").addEventListener("keyup", function(event) {
+            if (event.keyCode === 13) sendMessage();
+        });
+    </script>
+</body>
+</html>

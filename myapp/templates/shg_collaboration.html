@@ -1,0 +1,283 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="zxx">
+<head>
+    <meta charset="utf-8">
+    <title>Sarathi | Collaboration Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        /* --- Page Specific Styles --- */
+        body {
+            background-color: #f4f6f9;
+        }
+
+        /* Hero Section Override */
+        .slider-area2 {
+            background-image: linear-gradient(to right, #002d5b, #09cc7f); /* Modern Gradient */
+            padding: 60px 0;
+        }
+
+        .hero-text h2 {
+            color: #fff;
+            font-weight: 700;
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        /* Card Design */
+        .collab-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 0; /* Reset padding for internal layout */
+            margin-bottom: 30px;
+            border: none;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05); /* Soft Shadow */
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .collab-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+
+        /* Card Top Section */
+        .card-top {
+            padding: 25px 25px 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .shg-icon-box {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #e0f2f1, #b9f6ca);
+            color: #00897b;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .shg-header-info h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .shg-header-info .lead-name {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-top: 4px;
+            display: block;
+        }
+
+        /* Card Body */
+        .card-body-content {
+            padding: 20px 25px;
+            flex-grow: 1;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .info-item i {
+            width: 25px;
+            color: #09cc7f;
+            text-align: center;
+            margin-right: 10px;
+        }
+
+        .info-item a {
+            color: #555;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .info-item a:hover { color: #09cc7f; }
+
+        .shg-desc {
+            background-color: #f9f9f9;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 15px;
+            border-left: 3px solid #09cc7f;
+            font-style: italic;
+        }
+
+        /* Card Footer / Actions */
+        .card-actions {
+            padding: 15px 25px 25px 25px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-connect {
+            flex: 1;
+            padding: 10px;
+            border-radius: 50px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            box-shadow: 0 4px 6px rgba(37, 211, 102, 0.2);
+        }
+        .btn-whatsapp:hover { background-color: #128C7E; color: white; box-shadow: 0 6px 12px rgba(37, 211, 102, 0.3); }
+
+        .btn-call {
+            background-color: #fff;
+            color: #555;
+            border: 1px solid #ddd;
+        }
+        .btn-call:hover { background-color: #f0f0f0; color: #333; }
+
+        /* Joined Badge */
+        .joined-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* Language Translate Hide */
+        .goog-te-banner-frame { display: none !important; }
+        body { top: 0px !important; }
+    </style>
+</head>
+<body>
+
+    {% include 'header.html' %}
+
+    <main>
+        <div class="slider-area2">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="hero-text text-center">
+                            <h2>Connect & Collaborate</h2>
+                            <p style="color: rgba(255,255,255,0.9); font-size: 18px;">
+                                Find other Self-Help Groups, share resources, and grow together.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-padding30" style="margin-top: -30px;">
+            <div class="container">
+
+                <div class="row">
+                    {% for shg in shgs %}
+                    <div class="col-lg-4 col-md-6">
+                        <div class="collab-card">
+
+                            <span class="joined-badge">Since {{ shg.created_at|date:"M Y" }}</span>
+
+                            <div class="card-top">
+                                <div class="shg-icon-box">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="shg-header-info">
+                                    <h3>{{ shg.shg_name|title }}</h3> <span class="lead-name"><i class="fas fa-user-circle"></i> {{ shg.person_name }}</span>
+                                </div>
+                            </div>
+
+                            <div class="card-body-content">
+
+                                <div class="info-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>{{ shg.location }}</span>
+                                </div>
+
+                                {% if shg.email %}
+                                <div class="info-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <a href="mailto:{{ shg.email }}">{{ shg.email|truncatechars:25 }}</a>
+                                </div>
+                                {% endif %}
+
+                                <div class="shg-desc">
+                                    "{{ shg.description|default:"Open to collaboration"|truncatechars:80 }}"
+                                </div>
+                            </div>
+
+                            <div class="card-actions">
+                                <a href="tel:{{ shg.phone_number }}" class="btn-connect btn-call">
+                                    <i class="fas fa-phone-alt"></i> Call
+                                </a>
+                                <a href="https://wa.me/91{{ shg.phone_number }}?text=Namaste, I found your SHG on Sarathi and would like to collaborate." target="_blank" class="btn-connect btn-whatsapp">
+                                    <i class="fab fa-whatsapp"></i> WhatsApp
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12 text-center py-5">
+                        <div style="opacity: 0.6;">
+                            <i class="fas fa-search fa-3x mb-3"></i>
+                            <h3>No other SHGs found yet.</h3>
+                            <p>You are the pioneer! Invite others to join.</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="row mt-4 mb-5">
+                    <div class="col-12 text-center">
+                        <a href="{% url 'shg_dashboard' %}" class="btn" style="background:#333; color:white; border-radius: 5px; padding: 10px 30px;">
+                            <i class="fas fa-arrow-left"></i> Back to Dashboard
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    {% include 'footer.html' %}
+
+    <script src="{% static 'js/vendor/jquery-1.12.4.min.js' %}"></script>
+    <script src="{% static 'js/popper.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/jquery.slicknav.min.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title> Sarathi | Training Center</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" type="image/x-icon" href="static/img/favicon.ico">
+
+    <link rel="stylesheet" href="static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="static/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="static/css/slicknav.css">
+    <link rel="stylesheet" href="static/css/flaticon.css">
+    <link rel="stylesheet" href="static/css/gijgo.css">
+    <link rel="stylesheet" href="static/css/animate.min.css">
+    <link rel="stylesheet" href="static/css/themify-icons.css">
+    <link rel="stylesheet" href="static/css/slick.css">
+    <link rel="stylesheet" href="static/css/nice-select.css">
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        .header-sticky { z-index: 9999 !important; background: #fff; }
+        .goog-logo-link, .goog-te-gadget, .goog-te-banner-frame { display: none !important; }
+        body { top: 0px !important; }
+
+        /* --- TRAINING SPECIFIC STYLES --- */
+        .dashboard-area { padding: 50px 0; background: #f9f9f9; }
+
+        /* Video Card Style (Matches your Dashboard Cards visual style) */
+        .training-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+            transition: all 0.3s ease;
+        }
+
+        .training-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-color: #09cc7f;
+        }
+
+        /* Responsive Video Wrapper (Keeps 16:9 Aspect Ratio) */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            background: #000;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h4 {
+            font-weight: 700;
+            color: #2d3436;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .card-content p {
+            color: #636e72;
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        /* Button Style */
+        .btn-learn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background: #002d5b; /* Matches your theme blue */
+            color: #fff;
+            text-align: center;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+
+        .btn-learn:hover {
+            background: #09cc7f; /* Matches your theme green */
+            color: #fff;
+        }
+
+        .btn-learn.completed {
+            background: #27ae60;
+            cursor: default;
+        }
+
+        /* Category Badge */
+        .badge-cat {
+            background: #e3fbf7;
+            color: #00b894;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    {% include 'header.html' %}
+
+    <main>
+        <div class="slider-area2">
+            <div class="slider-height2 d-flex align-items-center">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="hero-cap hero-cap2 pt-20 text-center">
+                                <h2>Skill Training Center</h2>
+                                <p style="color:white; margin-top:10px;">Learn standard packing & hygiene to grow your business</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-area">
+            <div class="container">
+
+                <div class="row mb-40">
+                    <div class="col-12">
+                        <a href="{% url 'shg_dashboard' %}" style="color: #636e72; font-weight: 600;">
+                            <i class="fas fa-arrow-left"></i> Back to Dashboard
+                        </a>
+                        <h3 class="mt-20" style="font-weight: 800; color: #002d5b;">Available Lessons</h3>
+                    </div>
+                </div>
+
+                <div class="row">
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="training-card">
+                            <div class="video-wrapper">
+                                <iframe src="https://www.youtube.com/embed/J7NqK1HqBkc" frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <div class="card-content">
+                                <span class="badge-cat">Packing Guidence</span>
+                                <h4>Leak Proof Packing</h4>
+                                <p>How to make tight packing without too much taking overhead.</p>
+                                <button class="btn-learn" onclick="markComplete(this)">Mark as Learned</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="training-card">
+                            <div class="video-wrapper">
+                                <iframe src="https://www.youtube.com/embed/J7NqK1HqBkc" frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <div class="card-content">
+                                <span class="badge-cat">MARKETING</span>
+                                <h4>Product Photography</h4>
+                                <p>How to take clear, bright photos of your products using a mobile phone.</p>
+                                <button class="btn-learn" onclick="markComplete(this)">Mark as Learned</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="training-card">
+                            <div class="video-wrapper">
+                                <iframe src="https://www.youtube.com/embed/5D10y70M8Zc" frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <div class="card-content">
+                                <span class="badge-cat">HYGIENE</span>
+                                <h4>Safety & Hygiene</h4>
+                                <p>Importance of wearing gloves and hairnets while packing food items.</p>
+                                <button class="btn-learn" onclick="markComplete(this)">Mark as Learned</button>
+                            </div>
+                        </div>
+                    </div>
+
+                     <div class="col-lg-4 col-md-6">
+                        <div class="training-card">
+                            <div class="video-wrapper">
+                                <iframe src="https://www.youtube.com/embed/Azj2gOcoM8s" frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <div class="card-content">
+                                <span class="badge-cat">SUSTAINABILITY</span>
+                                <h4>Eco-Friendly Packaging</h4>
+                                <p>Using paper tape and cloth bags to reduce plastic usage.</p>
+                                <button class="btn-learn" onclick="markComplete(this)">Mark as Learned</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                </div>
+        </div>
+    </main>
+
+    {% include 'footer.html' %}
+
+    <div id="back-top"><a title="Go to Top" href="#"> <i class="fas fa-level-up-alt"></i></a></div>
+
+    <script src="./static/js/vendor/modernizr-3.5.0.min.js"></script>
+    <script src="./static/js/vendor/jquery-1.12.4.min.js"></script>
+    <script src="./static/js/popper.min.js"></script>
+    <script src="./static/js/bootstrap.min.js"></script>
+    <script src="./static/js/jquery.slicknav.min.js"></script>
+    <script src="./static/js/owl.carousel.min.js"></script>
+    <script src="./static/js/slick.min.js"></script>
+    <script src="./static/js/wow.min.js"></script>
+    <script src="./static/js/animated.headline.js"></script>
+    <script src="./static/js/jquery.magnific-popup.js"></script>
+    <script src="./static/js/gijgo.min.js"></script>
+    <script src="./static/js/jquery.nice-select.min.js"></script>
+    <script src="./static/js/jquery.sticky.js"></script>
+    <script src="./static/js/jquery.barfiller.js"></script>
+    <script src="./static/js/jquery.counterup.min.js"></script>
+    <script src="./static/js/waypoints.min.js"></script>
+    <script src="./static/js/jquery.countdown.min.js"></script>
+    <script src="./static/js/hover-direction-snake.min.js"></script>
+    <script src="./static/js/contact.js"></script>
+    <script src="./static/js/jquery.form.js"></script>
+    <script src="./static/js/jquery.validate.min.js"></script>
+    <script src="./static/js/mail-script.js"></script>
+    <script src="./static/js/jquery.ajaxchimp.min.js"></script>
+    <script src="./static/js/plugins.js"></script>
+    <script src="./static/js/main.js"></script>
+
+    <script>
+        function markComplete(btn) {
+            btn.innerHTML = '<i class="fas fa-check-circle"></i> Completed';
+            btn.classList.add('completed');
+            // Logic to save to database can go here
+        }
+    </script>
+
+</body>
+</html>
