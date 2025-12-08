@@ -113,7 +113,10 @@ This project is not just a concept; it addresses specific problems identified in
 
 ## 📸 Screenshots
 
+
+*<img width="1902" height="939" alt="image" src="https://github.com/user-attachments/assets/1ff22ae8-ad84-46fd-86b7-eb59ced6c12e" />*
 *<img width="1897" height="925" alt="image" src="https://github.com/user-attachments/assets/180514ce-ea0f-49b4-b878-44ee180ac987" />*
+
 
 
 ---
