@@ -113,7 +113,8 @@ This project is not just a concept; it addresses specific problems identified in
 
 ## 📸 Screenshots
 
-*(Add your screenshots here: Dashboard, AI Marketing Tool, Voice Input, etc.)*
+*<img width="1897" height="925" alt="image" src="https://github.com/user-attachments/assets/180514ce-ea0f-49b4-b878-44ee180ac987" />*
+
 
 ---
 
